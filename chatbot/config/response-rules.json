@@ -1135,6 +1135,195 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på mit badeværelse?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg have hund eller kat i min lejlighed?",
+      "document_id": "7cf05b95e8d5a01a",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 12,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg leje min lejlighed ud på Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis naboen holder på min faste parkeringsplads?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvem har ansvaret for at vedligeholde faldstammerne?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg stille min barnevogn ude i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har tabt min nøglebrik?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg fremleje mit kælderrum til andre?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvem ejer cykelkælderen, og må jeg opbevare min cykel i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvem skal jeg skrive til, hvis jeg vil udleje min lejlighed?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg stille byggeaffald i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Er det tilladt at have altankasser på altanen?",
+      "document_id": "04f17b59d499bf79",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 22,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvad dækker foreningens bygningsforsikring?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Skal kælderdøre altid holdes låst?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Må jeg fremleje et værelse i min lejlighed, mens jeg selv bor der?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvad er reglerne for korttidsudlejning via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte ved akut VVS-skade?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvordan bliver jeg skrevet op til et ekstra kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvad sker der, hvis jeg efterlader affald uden for containeren?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Hvornår skal man lufte ud i forbindelse med maling?",
+      "document_id": "265961b8d0027ed3",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 35,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-05T15:31:52.909Z"
     }
   ]
 }
