@@ -1324,6 +1324,222 @@
       "answer_word_count": 35,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-05T15:31:52.909Z"
+    },
+    {
+      "question": "Er det tilladt at opbevare sin barnevogn eller cykel i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan anmelder jeg en skade, hvis en fælles faldstamme i min lejlighed er utæt?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Må jeg opsætte et skilt på min postkasse, hvis jeg udlejer min lejlighed?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Er der regler for, hvor meget jeg må larme med mit musikinstrument om aftenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan forholder jeg mig, hvis jeg har brug for at lukke for vandet i forbindelse med reparation af en blandingsbatteri?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Må jeg fremleje mit ekstra kælderrum til en, der ikke bor i ejerforeningen?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvor ofte skal jeg lufte ud for at undgå skimmelsvamp i min lejlighed?",
+      "document_id": "265961b8d0027ed3",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 35,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Kan jeg bestille tømning af haveaffald i januar måned?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 33,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvad er fristen for at gøre indsigelse mod en beslutning om eksklusion?",
+      "document_id": "b939e4b2aeb338a4",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 47,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan får jeg fat i en nøglebrik, hvis jeg lige er flyttet ind?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvem står for rengøring af opgangene, og hvad gør jeg, hvis der er beskidt?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Er det tilladt at fodre fugle i gården?",
+      "document_id": "339345fc42039ac6",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 17,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Skal jeg selv betale for et nyt navneskilt, hvis jeg udlejer min lejlighed?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvad er den maksimale straf (bod) for grov pligtforsømmelse?",
+      "document_id": "385933ffff2e8c79",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 55,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Må jeg stille mine gamle byggematerialer i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan bliver jeg skrevet op på ventelisten til en parkeringsplads?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvornår skal den ordinære generalforsamling senest afholdes?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan fungerer reglerne for Airbnb-udlejning, hvis jeg kun udlejer 15 dage om året?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvordan indsender jeg min lejers oplysninger, når jeg udlejer min bolig?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Er det bestyrelsens opgave at varetage driften af vaskeriet?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvor længe har jeg til at afhænde min lejlighed, hvis jeg bliver ekskluderet?",
+      "document_id": "bff59c768cc7d22f",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 4,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte ved akut rørbrud uden for normal arbejdstid?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvad skal jeg gøre, hvis der er opstået en vandskade i min lejlighed?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-06T15:34:46.103Z"
     }
   ]
 }
