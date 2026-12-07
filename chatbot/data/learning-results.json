@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-06T15:34:46.103Z",
-  "generated": 44,
-  "approved": 24,
-  "rejected": 20,
+  "tested_at": "2026-12-07T19:06:47.266Z",
+  "generated": 0,
+  "approved": 0,
+  "rejected": 0,
   "total_unique_attempted": 677,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -684,152 +684,6 @@
     "Kan bestyrelsen kræve, at jeg bruger en bestemt VVS-installatør?",
     "Hvem er den daglige ejendomsadministrator?"
   ],
-  "approved_questions": [
-    "Er det tilladt at opbevare sin barnevogn eller cykel i trappeopgangen?",
-    "Hvordan anmelder jeg en skade, hvis en fælles faldstamme i min lejlighed er utæt?",
-    "Må jeg opsætte et skilt på min postkasse, hvis jeg udlejer min lejlighed?",
-    "Er der regler for, hvor meget jeg må larme med mit musikinstrument om aftenen?",
-    "Hvordan forholder jeg mig, hvis jeg har brug for at lukke for vandet i forbindelse med reparation af en blandingsbatteri?",
-    "Må jeg fremleje mit ekstra kælderrum til en, der ikke bor i ejerforeningen?",
-    "Hvor ofte skal jeg lufte ud for at undgå skimmelsvamp i min lejlighed?",
-    "Kan jeg bestille tømning af haveaffald i januar måned?",
-    "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
-    "Hvad er fristen for at gøre indsigelse mod en beslutning om eksklusion?",
-    "Hvordan får jeg fat i en nøglebrik, hvis jeg lige er flyttet ind?",
-    "Hvem står for rengøring af opgangene, og hvad gør jeg, hvis der er beskidt?",
-    "Er det tilladt at fodre fugle i gården?",
-    "Skal jeg selv betale for et nyt navneskilt, hvis jeg udlejer min lejlighed?",
-    "Hvad er den maksimale straf (bod) for grov pligtforsømmelse?",
-    "Må jeg stille mine gamle byggematerialer i storskraldsrummet?",
-    "Hvordan bliver jeg skrevet op på ventelisten til en parkeringsplads?",
-    "Hvornår skal den ordinære generalforsamling senest afholdes?",
-    "Hvordan fungerer reglerne for Airbnb-udlejning, hvis jeg kun udlejer 15 dage om året?",
-    "Hvordan indsender jeg min lejers oplysninger, når jeg udlejer min bolig?",
-    "Er det bestyrelsens opgave at varetage driften af vaskeriet?",
-    "Hvor længe har jeg til at afhænde min lejlighed, hvis jeg bliver ekskluderet?",
-    "Hvem skal jeg kontakte ved akut rørbrud uden for normal arbejdstid?",
-    "Hvad skal jeg gøre, hvis der er opstået en vandskade i min lejlighed?"
-  ],
-  "rejected_questions": [
-    {
-      "question": "Kan jeg få en papirudskrift af meddelelser fra bestyrelsen, hvis jeg er fritaget for digital post?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Er det tilladt at ryge cigaretter i vaskeriet eller kældergangen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 13",
-      "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
-    },
-    {
-      "question": "Hvorfor skal jeg sørge for at lukke låget på affaldscontaineren helt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 1",
-      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
-    },
-    {
-      "question": "Hvad gør jeg, hvis jeg opdager en fremmed person, der ikke bor i opgangen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 3",
-      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
-    },
-    {
-      "question": "Hvor lang tid før generalforsamlingen skal mine forslag være bestyrelsen i hænde?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 10. Forslag",
-      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
-    },
-    {
-      "question": "Hvem skal jeg kontakte, hvis min dørtelefon ikke virker?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - udvendig og fælles vedligeholdelse (foreningen)",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Er det tilladt at bruge min lejlighed til et mindre erhverv, såsom et kontor?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 33. Anvendelse og salg",
-      "actual": "Vedtægter - § 29. Adgang og reetablering"
-    },
-    {
-      "question": "Hvem har ansvaret for at vedligeholde vinduernes indvendige side?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Er det muligt at få godkendt en hund, hvis jeg køber min lejlighed efter 1. august 2026?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 32. Husorden",
-      "actual": "Husorden - punkt 6"
-    },
-    {
-      "question": "Kan bestyrelsen kræve adgang til min lejlighed for at tjekke fælles rør?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 29. Adgang og reetablering",
-      "actual": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering"
-    },
-    {
-      "question": "Skal jeg have bestyrelsens godkendelse for at fremleje et værelse i min lejlighed?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Udlejning - betingelser, fremleje af værelser og ejers ansvar",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvordan sikrer jeg mig, at min kælderdør altid er låst?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 3",
-      "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
-    },
-    {
-      "question": "Må jeg vaske min trappeopgang, hvis den trænger til det?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 5",
-      "actual": "Husorden - punkt 4"
-    },
-    {
-      "question": "Kan jeg give en fuldmagt til min nabo, så de kan stemme for mig til generalforsamlingen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 12. Adgang, stemmeret og fuldmagt",
-      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
-    },
-    {
-      "question": "Hvad gør jeg, hvis min toiletcisterne løber konstant?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 11",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Må mine gæster parkere på foreningens område uden tilladelse?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 32. Husorden",
-      "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
-    },
-    {
-      "question": "Hvornår skal referatet fra generalforsamlingen senest gøres tilgængeligt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 13. Dirigent og referat",
-      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
-    },
-    {
-      "question": "Må jeg male mine vinduer indvendigt, mens foreningen maler dem udvendigt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Kan bestyrelsen kræve, at jeg bruger en bestemt VVS-installatør?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - procedure for lukning af vand og akutte rørskader",
-      "actual": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering"
-    },
-    {
-      "question": "Hvem er den daglige ejendomsadministrator?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Forside - Om Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    }
-  ]
+  "approved_questions": [],
+  "rejected_questions": []
 }
