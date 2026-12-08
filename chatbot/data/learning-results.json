@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-07T19:06:47.266Z",
-  "generated": 0,
-  "approved": 0,
-  "rejected": 0,
-  "total_unique_attempted": 677,
+  "tested_at": "2026-12-08T18:11:05.910Z",
+  "generated": 18,
+  "approved": 11,
+  "rejected": 7,
+  "total_unique_attempted": 695,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -682,8 +682,81 @@
     "Må jeg male mine vinduer indvendigt, mens foreningen maler dem udvendigt?",
     "Hvad skal jeg gøre, hvis der er opstået en vandskade i min lejlighed?",
     "Kan bestyrelsen kræve, at jeg bruger en bestemt VVS-installatør?",
-    "Hvem er den daglige ejendomsadministrator?"
+    "Hvem er den daglige ejendomsadministrator?",
+    "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på mit badeværelse, som ikke er min egen fejl?",
+    "Er det mig selv eller ejerforeningen, der står for at vedligeholde faldstammen i min lejlighed?",
+    "Hvorfor skal jeg lufte ud i min lejlighed flere gange dagligt?",
+    "Kan jeg fremleje mit kælderrum til en, der ikke bor i ejerforeningen?",
+    "Hvor lang tid før generalforsamlingen skal forslag fra beboerne være bestyrelsen i hænde?",
+    "Er det tilladt at stille en barnevogn ude i trappeopgangen?",
+    "Hvor mange gange må jeg leje min lejlighed ud via Airbnb på et år?",
+    "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
+    "Hvem står for vedligeholdelse af selve blandingsbatteriet i min bruser?",
+    "Hvorfor skal låget på affaldscontaineren altid lukkes helt?",
+    "Hvem skal jeg kontakte, hvis vaskeriet på Skyttegårdvej 9 driller?",
+    "Er det tilladt at opsætte en parabolantenne på min altan?",
+    "Kan jeg få indkaldelser til generalforsamling på papir, hvis jeg er fritaget for digital post?",
+    "Hvorfor må man ikke skylle vat eller bleer ud i toilettet?",
+    "Hvem skal jeg kontakte, hvis jeg mener, at der ikke er blevet gjort ordentligt rent i opgangen?",
+    "Hvad er konsekvensen, hvis jeg lejer min lejlighed ud via Airbnb i mere end 30 dage om året?",
+    "Er det tilladt at ryge i kældergangen eller vaskeriet?",
+    "Kan foreningen ekskludere mig, hvis jeg gentagne gange ikke overholder husordenen?"
   ],
-  "approved_questions": [],
-  "rejected_questions": []
+  "approved_questions": [
+    "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på mit badeværelse, som ikke er min egen fejl?",
+    "Er det mig selv eller ejerforeningen, der står for at vedligeholde faldstammen i min lejlighed?",
+    "Hvorfor skal jeg lufte ud i min lejlighed flere gange dagligt?",
+    "Kan jeg fremleje mit kælderrum til en, der ikke bor i ejerforeningen?",
+    "Hvor lang tid før generalforsamlingen skal forslag fra beboerne være bestyrelsen i hænde?",
+    "Er det tilladt at stille en barnevogn ude i trappeopgangen?",
+    "Hvor mange gange må jeg leje min lejlighed ud via Airbnb på et år?",
+    "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
+    "Hvem står for vedligeholdelse af selve blandingsbatteriet i min bruser?",
+    "Hvem skal jeg kontakte, hvis vaskeriet på Skyttegårdvej 9 driller?",
+    "Er det tilladt at opsætte en parabolantenne på min altan?"
+  ],
+  "rejected_questions": [
+    {
+      "question": "Hvorfor skal låget på affaldscontaineren altid lukkes helt?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 1",
+      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
+    },
+    {
+      "question": "Kan jeg få indkaldelser til generalforsamling på papir, hvis jeg er fritaget for digital post?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
+      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
+    },
+    {
+      "question": "Hvorfor må man ikke skylle vat eller bleer ud i toilettet?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 11",
+      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis jeg mener, at der ikke er blevet gjort ordentligt rent i opgangen?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Affald og udenomsarealer - rengøring (Hebsoe)",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    },
+    {
+      "question": "Hvad er konsekvensen, hvis jeg lejer min lejlighed ud via Airbnb i mere end 30 dage om året?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 30. Udlejning",
+      "actual": "Udlejning - Airbnb, korttidsudlejning og forbud"
+    },
+    {
+      "question": "Er det tilladt at ryge i kældergangen eller vaskeriet?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 13",
+      "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
+    },
+    {
+      "question": "Kan foreningen ekskludere mig, hvis jeg gentagne gange ikke overholder husordenen?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 23. Eksklusion",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    }
+  ]
 }

@@ -1540,6 +1540,105 @@
       "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-06T15:34:46.103Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på mit badeværelse, som ikke er min egen fejl?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Er det mig selv eller ejerforeningen, der står for at vedligeholde faldstammen i min lejlighed?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvorfor skal jeg lufte ud i min lejlighed flere gange dagligt?",
+      "document_id": "265961b8d0027ed3",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 35,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Kan jeg fremleje mit kælderrum til en, der ikke bor i ejerforeningen?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvor lang tid før generalforsamlingen skal forslag fra beboerne være bestyrelsen i hænde?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Er det tilladt at stille en barnevogn ude i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvor mange gange må jeg leje min lejlighed ud via Airbnb på et år?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvem står for vedligeholdelse af selve blandingsbatteriet i min bruser?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis vaskeriet på Skyttegårdvej 9 driller?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Er det tilladt at opsætte en parabolantenne på min altan?",
+      "document_id": "04f17b59d499bf79",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 22,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-08T18:11:05.910Z"
     }
   ]
 }
