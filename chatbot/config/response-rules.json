@@ -1639,6 +1639,123 @@
       "answer_word_count": 22,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-08T18:11:05.910Z"
+    },
+    {
+      "question": "Er det mit eget ansvar at vedligeholde blandingsbatteriet i bruseren?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte for at blive skrevet op til en parkeringsplads?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis en fremmed holder på min parkeringsplads?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Må jeg leje min lejlighed ud via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Skal kælderdørene altid holdes låst?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvor kan jeg aflevere mit farlige affald som malingrester?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Er det foreningens ansvar eller mit, hvis en fælles faldstamme i badeværelset lækker?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Må jeg stille mit gamle byggeri-affald i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis rengøringen af opgangen ikke er udført ordentligt?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Er det tilladt at have husdyr i min lejlighed?",
+      "document_id": "7cf05b95e8d5a01a",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 12,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvordan bestiller jeg en ny nøglebrik, hvis jeg er ny beboer?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Er der begrænsninger på, hvor mange dage jeg må udleje via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har lejet et ekstra kælderrum, men det er låst?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-09T20:45:17.508Z"
     }
   ]
 }

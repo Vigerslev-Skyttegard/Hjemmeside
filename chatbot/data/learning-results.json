@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-08T18:11:05.910Z",
-  "generated": 18,
-  "approved": 11,
-  "rejected": 7,
-  "total_unique_attempted": 695,
+  "tested_at": "2026-12-09T20:45:17.508Z",
+  "generated": 22,
+  "approved": 13,
+  "rejected": 9,
+  "total_unique_attempted": 717,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -700,63 +700,99 @@
     "Hvem skal jeg kontakte, hvis jeg mener, at der ikke er blevet gjort ordentligt rent i opgangen?",
     "Hvad er konsekvensen, hvis jeg lejer min lejlighed ud via Airbnb i mere end 30 dage om året?",
     "Er det tilladt at ryge i kældergangen eller vaskeriet?",
-    "Kan foreningen ekskludere mig, hvis jeg gentagne gange ikke overholder husordenen?"
+    "Kan foreningen ekskludere mig, hvis jeg gentagne gange ikke overholder husordenen?",
+    "Er det mit eget ansvar at vedligeholde blandingsbatteriet i bruseren?",
+    "Hvem skal jeg kontakte for at blive skrevet op til en parkeringsplads?",
+    "Hvad gør jeg, hvis en fremmed holder på min parkeringsplads?",
+    "Må jeg leje min lejlighed ud via Airbnb?",
+    "Hvad er reglen for at fremleje et værelse i min lejlighed, mens jeg selv bor der?",
+    "Skal kælderdørene altid holdes låst?",
+    "Hvor kan jeg aflevere mit farlige affald som malingrester?",
+    "Er det tilladt at ryge i vaskekælderen eller på trappen?",
+    "Er det foreningens ansvar eller mit, hvis en fælles faldstamme i badeværelset lækker?",
+    "Skal jeg have bestyrelsens godkendelse, hvis jeg vil udleje min lejlighed?",
+    "Kan jeg give min nabo fuldmagt til at stemme for mig til generalforsamlingen?",
+    "Må jeg stille mit gamle byggeri-affald i storskraldsrummet?",
+    "Hvem skal jeg kontakte, hvis rengøringen af opgangen ikke er udført ordentligt?",
+    "Må jeg opsætte en parabol på min altan?",
+    "Er det tilladt at have husdyr i min lejlighed?",
+    "Hvordan bestiller jeg en ny nøglebrik, hvis jeg er ny beboer?",
+    "Hvad gør jeg, hvis låget på affaldscontaineren er i stykker?",
+    "Må jeg benytte min lejlighed til erhvervsaktiviteter?",
+    "Er der begrænsninger på, hvor mange dage jeg må udleje via Airbnb?",
+    "Skal bestyrelsen godkende navneskilte på min dørtelefon?",
+    "Hvor meget er selvrisikoen, hvis jeg selv forårsager en forsikringsskade?",
+    "Hvad gør jeg, hvis jeg har lejet et ekstra kælderrum, men det er låst?"
   ],
   "approved_questions": [
-    "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på mit badeværelse, som ikke er min egen fejl?",
-    "Er det mig selv eller ejerforeningen, der står for at vedligeholde faldstammen i min lejlighed?",
-    "Hvorfor skal jeg lufte ud i min lejlighed flere gange dagligt?",
-    "Kan jeg fremleje mit kælderrum til en, der ikke bor i ejerforeningen?",
-    "Hvor lang tid før generalforsamlingen skal forslag fra beboerne være bestyrelsen i hænde?",
-    "Er det tilladt at stille en barnevogn ude i trappeopgangen?",
-    "Hvor mange gange må jeg leje min lejlighed ud via Airbnb på et år?",
-    "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
-    "Hvem står for vedligeholdelse af selve blandingsbatteriet i min bruser?",
-    "Hvem skal jeg kontakte, hvis vaskeriet på Skyttegårdvej 9 driller?",
-    "Er det tilladt at opsætte en parabolantenne på min altan?"
+    "Er det mit eget ansvar at vedligeholde blandingsbatteriet i bruseren?",
+    "Hvem skal jeg kontakte for at blive skrevet op til en parkeringsplads?",
+    "Hvad gør jeg, hvis en fremmed holder på min parkeringsplads?",
+    "Må jeg leje min lejlighed ud via Airbnb?",
+    "Skal kælderdørene altid holdes låst?",
+    "Hvor kan jeg aflevere mit farlige affald som malingrester?",
+    "Er det foreningens ansvar eller mit, hvis en fælles faldstamme i badeværelset lækker?",
+    "Må jeg stille mit gamle byggeri-affald i storskraldsrummet?",
+    "Hvem skal jeg kontakte, hvis rengøringen af opgangen ikke er udført ordentligt?",
+    "Er det tilladt at have husdyr i min lejlighed?",
+    "Hvordan bestiller jeg en ny nøglebrik, hvis jeg er ny beboer?",
+    "Er der begrænsninger på, hvor mange dage jeg må udleje via Airbnb?",
+    "Hvad gør jeg, hvis jeg har lejet et ekstra kælderrum, men det er låst?"
   ],
   "rejected_questions": [
     {
-      "question": "Hvorfor skal låget på affaldscontaineren altid lukkes helt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 1",
-      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
-    },
-    {
-      "question": "Kan jeg få indkaldelser til generalforsamling på papir, hvis jeg er fritaget for digital post?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
-      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
-    },
-    {
-      "question": "Hvorfor må man ikke skylle vat eller bleer ud i toilettet?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 11",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Hvem skal jeg kontakte, hvis jeg mener, at der ikke er blevet gjort ordentligt rent i opgangen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Affald og udenomsarealer - rengøring (Hebsoe)",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvad er konsekvensen, hvis jeg lejer min lejlighed ud via Airbnb i mere end 30 dage om året?",
+      "question": "Hvad er reglen for at fremleje et værelse i min lejlighed, mens jeg selv bor der?",
       "reason": "wrong_or_missing_source",
       "expected": "Vedtægter - § 30. Udlejning",
       "actual": "Udlejning - Airbnb, korttidsudlejning og forbud"
     },
     {
-      "question": "Er det tilladt at ryge i kældergangen eller vaskeriet?",
+      "question": "Er det tilladt at ryge i vaskekælderen eller på trappen?",
       "reason": "wrong_or_missing_source",
       "expected": "Husorden - punkt 13",
       "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
     },
     {
-      "question": "Kan foreningen ekskludere mig, hvis jeg gentagne gange ikke overholder husordenen?",
+      "question": "Skal jeg have bestyrelsens godkendelse, hvis jeg vil udleje min lejlighed?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 23. Eksklusion",
+      "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    },
+    {
+      "question": "Kan jeg give min nabo fuldmagt til at stemme for mig til generalforsamlingen?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 12. Adgang, stemmeret og fuldmagt",
+      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
+    },
+    {
+      "question": "Må jeg opsætte en parabol på min altan?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 2",
+      "actual": null
+    },
+    {
+      "question": "Hvad gør jeg, hvis låget på affaldscontaineren er i stykker?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 1",
+      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
+    },
+    {
+      "question": "Må jeg benytte min lejlighed til erhvervsaktiviteter?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 33. Anvendelse og salg",
+      "actual": "Vedtægter - § 29. Adgang og reetablering"
+    },
+    {
+      "question": "Skal bestyrelsen godkende navneskilte på min dørtelefon?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    },
+    {
+      "question": "Hvor meget er selvrisikoen, hvis jeg selv forårsager en forsikringsskade?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
+      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
     }
   ]
 }
