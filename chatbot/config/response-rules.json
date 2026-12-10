@@ -1756,6 +1756,195 @@
       "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-09T20:45:17.508Z"
+    },
+    {
+      "question": "Hvordan betaler jeg lejen, hvis jeg får en parkeringsplads til min motorcykel?",
+      "document_id": "a7bb465f5558b915",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 25,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Jeg har stillet flyttekasser i mit ekstra kælderrum – dækker foreningen, hvis der sker noget med mine ting dernede?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvordan fungerer ventelisten til et ekstra kælderrum, og hvordan fastsættes huslejen for rummet?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Min nøglebrik virker pludselig ikke længere til opgangsdøren, kan jeg få den byttet til en ny?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvordan betaler jeg, hvis jeg bestiller en ekstra nøglebrik til et familiemedlem der bor i lejligheden?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvad er mailadressen og telefonnummeret til DEAS, hvis jeg har spørgsmål til mine fællesudgifter eller et ejerskifte?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvorfor kan bestyrelsen ikke hjælpe mig med medlemskab af andelsvaskeriet i kælderen på Skyttegårdvej 9?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvor kan jeg logge ind digitalt for at finde mine opkrævninger og foreningens dokumenter?",
+      "document_id": "3d96a2c4419a3f80",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Jeg har gamle batterier og rester af maling stående – hvor skal jeg aflevere farligt affald?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvor ligger storskraldsrummet, og hvilken nøglebrik bruger man til skralderummene?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvad sker der, hvis nogen bare sætter deres skrald eller gamle møbler uden for affaldscontainerne?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvor langt tilbage kan man finde gamle årsregnskaber og referater fra tidligere generalforsamlinger?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvordan fungerer stemmeretten på generalforsamlingen – har alle lejligheder samme vægt når vi stemmer?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Afløbsrøret under min køkkenvask er utæt på stykket før det møder den lodrette faldstamme – hvem har ansvaret for det?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Der fosser pludselig vand ud fra et sprunget rør i min lejlighed om aftenen, hvad skal jeg gøre som det første?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvor mange dage i forvejen skal jeg hænge en seddel op i opgangen, hvis VVS-manden skal lukke for vandet?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvis mit eget gamle vandrør under gulvet bliver utæt på grund af almindeligt slid, dækker bygningsforsikringen så?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Behøver jeg selv at have en indboforsikring, når foreningen har tegnet en bygningsforsikring?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Må jeg hænge altankasser op på min altan?",
+      "document_id": "04f17b59d499bf79",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 22,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Hvorfor er det forbudt at stille barnevogne og cykler i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
+    },
+    {
+      "question": "Min overbo spiller høj musik med tung bas sent om aftenen, hvad står der i husordenen om støj?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-10T22:31:07.731Z"
     }
   ]
 }
