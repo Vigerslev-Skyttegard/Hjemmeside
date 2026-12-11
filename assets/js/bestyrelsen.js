@@ -42,6 +42,10 @@
   const usernameInput = document.getElementById("admin-username");
   const tokenInput = document.getElementById("admin-token");
   const signedInAs = document.getElementById("admin-signed-in-as");
+  const globalStatus = document.getElementById("admin-global-status");
+  const adminTabsBar = document.querySelector(".admin-tabs");
+  const adminTabButtons = Array.from(document.querySelectorAll(".admin-tab-btn[data-tab]"));
+  const adminTabPanels = Array.from(document.querySelectorAll(".admin-tab-panel[data-tab-panel]"));
   const mainStatus = document.getElementById("admin-main-status");
   const rowForm = document.getElementById("admin-row-form");
   const addressInput = document.getElementById("row-address");
@@ -88,7 +92,6 @@
   const chatbotChangeState = document.getElementById("admin-chatbot-change-state");
   const chatbotSaveHelp = document.getElementById("admin-chatbot-save-help");
   const chatbotStatus = document.getElementById("admin-chatbot-status");
-  const depotSearchInput = document.getElementById("depot-search");
   const depotFiltersWrap = document.querySelector(".admin-depot-filters");
   const depotSummary = document.getElementById("depot-summary");
   const depotMissingBox = document.getElementById("depot-missing-box");
@@ -140,7 +143,6 @@
     ["Skyttegårdvej 7 sttv", "Skyttegaardvej 7, st.tv"]
   ]);
 
-  const DEPOT_FILLED_LABEL = "Fyldt rum";
   const DEPOT_DEFAULTS = [
     { id: "depot-004", roomNumber: 4, assignment: "Vigerslevvej 148, 2.th" },
     { id: "depot-005", roomNumber: 5, assignment: "Vigerslevvej 148, 2.tv" },
@@ -183,7 +185,7 @@
     { id: "depot-048", roomNumber: 48, assignment: "Skyttegaardvej 3, 1.tv" },
     { id: "depot-049", roomNumber: 49, assignment: "Skyttegaardvej 5, st.tv" },
     { id: "depot-050", roomNumber: 50, assignment: "Skyttegaardvej 5, 1.mf" },
-    { id: "depot-051", roomNumber: 51, assignment: DEPOT_FILLED_LABEL },
+    { id: "depot-051", roomNumber: 51, assignment: "" },
     { id: "depot-052", roomNumber: 52, assignment: "Skyttegaardvej 5, 2.tv" },
     { id: "depot-053", roomNumber: 53, assignment: "Skyttegaardvej 5, 1.th" },
     { id: "depot-054", roomNumber: 54, assignment: "Skyttegaardvej 3, st.th" },
@@ -213,7 +215,7 @@
     { id: "depot-089", roomNumber: 89, assignment: "Skyttegaardvej 11, 2.mf" }
   ];
 
-  const DEPOT_ALLOWED_ASSIGNMENTS = new Set(["", DEPOT_FILLED_LABEL, ...ADDRESSES]);
+  const DEPOT_ALLOWED_ASSIGNMENTS = new Set(["", ...ADDRESSES]);
 
   let sessionToken = "";
   let rows = [];
@@ -232,8 +234,64 @@
   let savedChatbotEnabled = true;
   let chatbotUpdatedAt = null;
   let hasUnsavedChatbotChanges = false;
+  const TAB_IDS = ["parking", "price", "cellar", "depot", "chatbot"];
+  const TAB_BASE_LABELS = {
+    parking: "Parkering",
+    price: "Prisblad",
+    cellar: "Kælderrum",
+    depot: "Kælder/depotrum",
+    chatbot: "Chatbot"
+  };
+  const TAB_HASH_ALIASES = {
+    parkering: "parking",
+    prisblad: "price",
+    kaelderrum: "cellar",
+    depotrum: "depot"
+  };
+  let activeTab = "parking";
+
+  function resolveInitialTab() {
+    const raw = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+    const mapped = TAB_HASH_ALIASES[raw] || raw;
+    return TAB_IDS.includes(mapped) ? mapped : "parking";
+  }
+
+  function updateTabDirtyIndicators() {
+    const dirtyMap = {
+      parking: hasUnsavedChanges,
+      price: hasUnsavedPriceChanges,
+      cellar: hasUnsavedCellarChanges,
+      depot: hasUnsavedDepotChanges,
+      chatbot: hasUnsavedChatbotChanges
+    };
+    adminTabButtons.forEach((button) => {
+      const tabId = button.dataset.tab;
+      const dirty = Boolean(dirtyMap[tabId]);
+      const label = TAB_BASE_LABELS[tabId] || button.textContent.trim();
+      button.classList.toggle("has-unsaved", dirty);
+      button.setAttribute("aria-label", dirty ? `${label} (ikke-gemte ændringer)` : label);
+    });
+  }
+
+  function setActiveTab(tabId, { updateHash = true, focusTab = false } = {}) {
+    const nextTab = TAB_IDS.includes(tabId) ? tabId : "parking";
+    activeTab = nextTab;
+    adminTabButtons.forEach((button) => {
+      const isActive = button.dataset.tab === nextTab;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-selected", isActive ? "true" : "false");
+      button.tabIndex = isActive ? 0 : -1;
+      if (isActive && focusTab) button.focus();
+    });
+    adminTabPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.tabPanel !== nextTab;
+    });
+    if (updateHash && window.history?.replaceState) {
+      window.history.replaceState(null, "", `#${nextTab}`);
+    }
+  }
+
   let depotFilter = "all";
-  let depotSearchQuery = "";
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -438,8 +496,7 @@
 
   function normalizeDepotAssignment(value) {
     const raw = String(value ?? "").trim();
-    if (!raw) return "";
-    if (normalizeDepotText(raw) === normalizeDepotText(DEPOT_FILLED_LABEL)) return DEPOT_FILLED_LABEL;
+    if (!raw || normalizeDepotText(raw) === "fyldt rum") return "";
     return DEPOT_NORMALIZED_ADDRESS_MAP.get(normalizeDepotText(raw)) || raw;
   }
 
@@ -838,6 +895,7 @@
     saveButton.disabled = false;
     changeState.textContent = "Du har ændringer, som ikke er gemt";
     saveHelp.textContent = "Når du gemmer, starter et kontrolleret GitHub Actions-workflow. Det opdaterer kun parkeringsoversigtens data.json.";
+    updateTabDirtyIndicators();
   }
 
   function clearEditor() {
@@ -890,6 +948,7 @@
     saveHelp.textContent = updatedAt
       ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(updatedAt))}.`
       : "Standardoversigten indeholder alle 69 boliger med tomme felter.";
+    updateTabDirtyIndicators();
   }
 
   function formatAdminPrice(row) {
@@ -949,6 +1008,7 @@
     priceSaveButton.disabled = false;
     priceChangeState.textContent = "Du har prisændringer, som ikke er gemt";
     priceSaveHelp.textContent = "Når du gemmer, starter et separat GitHub Actions-workflow. Det opdaterer kun generalforsamling/prisblad.json og ændrer ikke parkeringsdataene.";
+    updateTabDirtyIndicators();
   }
 
   function getCellarPricePerM2() {
@@ -1022,6 +1082,7 @@
     cellarSaveButton.disabled = false;
     cellarChangeState.textContent = "Du har kælderrumsændringer, som ikke er gemt";
     cellarSaveHelp.textContent = "Gemningen opdaterer kun kaelderrum/data.json. Lokalerne har faste m²-størrelser; ændr den fælles m²-pris i prisbladet via posten “Leje af kælderrum”.";
+    updateTabDirtyIndicators();
   }
 
   function applyCellarData(data) {
@@ -1034,6 +1095,7 @@
     cellarSaveHelp.textContent = cellarUpdatedAt
       ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(cellarUpdatedAt))}. Lokalenumre og m²-størrelser er faste.`
       : "Alle 11 lokaler og deres m²-størrelser er faste. En tom adresse betyder ledigt; en udfyldt adresse betyder udlejet.";
+    updateTabDirtyIndicators();
   }
 
   function applyPriceData(data) {
@@ -1054,6 +1116,7 @@
         ? `Seneste gemte prisændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(priceUpdatedAt))}. Kun prisbladet gemmes, separat fra parkering.`
         : "Prisbladet indeholder de gældende ydelser og priser.");
     renderCellarRooms();
+    updateTabDirtyIndicators();
   }
 
   async function loadCurrentPriceData() {
@@ -1097,6 +1160,7 @@
           : `Chatbotten er lige nu ${savedChatbotEnabled ? "aktiveret (synlig)" : "deaktiveret (skjult)"} på hjemmesiden.`;
       }
     }
+    updateTabDirtyIndicators();
   }
 
   function applyChatbotConfig(data) {
@@ -1142,7 +1206,8 @@
       signedInAs.textContent = `GitHub-token bekræftet for ${githubUser.login}.`;
       loginView.hidden = true;
       adminView.hidden = false;
-      setStatus(mainStatus, "Du er logget ind. Chatbot, parkering, prisblad, kælderrum og kælder/depotrum er indlæst.", "success");
+      setActiveTab(resolveInitialTab(), { updateHash: false });
+      setStatus(globalStatus || mainStatus, "Du er logget ind. Alle faner er indlæst.", "success");
     } catch (error) {
       sessionToken = "";
       setStatus(loginStatus, error.message || "Login mislykkedes.", "error");
@@ -1212,6 +1277,29 @@
 
   rowCancel.addEventListener("click", clearEditor);
 
+  if (adminTabsBar) {
+    adminTabsBar.addEventListener("click", (event) => {
+      const button = event.target.closest(".admin-tab-btn[data-tab]");
+      if (!button) return;
+      setActiveTab(button.dataset.tab, { updateHash: true, focusTab: false });
+    });
+
+    adminTabsBar.addEventListener("keydown", (event) => {
+      const button = event.target.closest(".admin-tab-btn[data-tab]");
+      if (!button) return;
+      const currentIndex = adminTabButtons.indexOf(button);
+      if (currentIndex < 0) return;
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % adminTabButtons.length;
+      else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + adminTabButtons.length) % adminTabButtons.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = adminTabButtons.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      setActiveTab(adminTabButtons[nextIndex].dataset.tab, { updateHash: true, focusTab: true });
+    });
+  }
+
   refreshButton.addEventListener("click", async () => {
     if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Dine ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum eller kælder/depotrum bliver kasseret. Vil du fortsætte?")) return;
     refreshButton.disabled = true;
@@ -1219,11 +1307,11 @@
     cellarRefreshButton.disabled = true;
     if (depotRefreshButton) depotRefreshButton.disabled = true;
     if (chatbotRefreshButton) chatbotRefreshButton.disabled = true;
-    setStatus(mainStatus, "Genindlæser chatbot-status, parkeringsdata, prisblad, kælderrum og kælder/depotrum …");
+    setStatus(globalStatus || mainStatus, "Genindlæser alle faner …");
     try {
       await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
-      setStatus(mainStatus, "Chatbot-status, parkeringsdata, prisblad, kælderrum og kælder/depotrum er genindlæst.", "success");
-    } catch (error) { setStatus(mainStatus, error.message || "Data kunne ikke genindlæses.", "error"); }
+      setStatus(globalStatus || mainStatus, "Alle data på fanerne er genindlæst.", "success");
+    } catch (error) { setStatus(globalStatus || mainStatus, error.message || "Data kunne ikke genindlæses.", "error"); }
     finally {
       refreshButton.disabled = false;
       priceRefreshButton.disabled = false;
@@ -1473,7 +1561,7 @@
   });
 
   function isDepotApartment(assignment) {
-    return Boolean(assignment && assignment !== DEPOT_FILLED_LABEL);
+    return Boolean(assignment);
   }
 
   function matchesDepotFilter(room, filter) {
@@ -1488,21 +1576,10 @@
   }
 
   function getFilteredDepotRooms() {
-    const queryNorm = normalizeDepotText(depotSearchQuery);
-    return {
-      queryNorm,
-      filtered: depotRooms.filter((room) => {
-        if (!matchesDepotFilter(room, depotFilter)) return false;
-        if (!queryNorm) return true;
-        const searchable = normalizeDepotText(
-          `${room.roomNumber} ${room.assignment || "Ikke tildelt tomt"} ${formatDepotAddressDisplay(room.assignment)}`
-        );
-        return searchable.includes(queryNorm);
-      })
-    };
+    return depotRooms.filter((room) => matchesDepotFilter(room, depotFilter));
   }
 
-  function updateDepotFilterAndSummary(filteredCount, queryNorm) {
+  function updateDepotFilterAndSummary(filteredCount) {
     const unpaidAssignedCount = depotRooms.filter((item) => isDepotApartment(item.assignment)).length;
     const emptyCount = depotRooms.length - unpaidAssignedCount;
 
@@ -1512,14 +1589,14 @@
         button.classList.toggle("is-active", filterKey === depotFilter);
         if (filterKey === "all") button.textContent = `Alle (${depotRooms.length})`;
         else if (filterKey === "unpaid") button.textContent = `Tildelte lejligheder (${unpaidAssignedCount})`;
-        else if (filterKey === "empty") button.textContent = `Tomme / fyldt rum (${emptyCount})`;
+        else if (filterKey === "empty") button.textContent = `Ikke tildelt (${emptyCount})`;
       });
     }
 
     if (!depotSummary) return;
-    if (depotFilter === "all" && !queryNorm) {
+    if (depotFilter === "all") {
       depotSummary.textContent =
-        `Viser alle ${depotRooms.length} ikke betalte rum · ${unpaidAssignedCount} tildelte lejlighedsrum · ${emptyCount} tomme/fyldt rum`;
+        `Viser alle ${depotRooms.length} ikke betalte rum · ${unpaidAssignedCount} tildelte lejlighedsrum · ${emptyCount} ikke tildelt`;
     } else {
       depotSummary.textContent = `Viser ${filteredCount} af ${depotRooms.length} kælder-/depotrum`;
     }
@@ -1569,13 +1646,8 @@
 
       const emptyOption = document.createElement("option");
       emptyOption.value = "";
-      emptyOption.textContent = "Ikke tildelt / tomt";
+      emptyOption.textContent = "Ikke tildelt";
       assignSelect.appendChild(emptyOption);
-
-      const filledOption = document.createElement("option");
-      filledOption.value = DEPOT_FILLED_LABEL;
-      filledOption.textContent = DEPOT_FILLED_LABEL;
-      assignSelect.appendChild(filledOption);
 
       ADDRESSES.forEach((address) => {
         const option = document.createElement("option");
@@ -1652,16 +1724,23 @@
     if (!depotTablesContainer || !depotSummary) return;
     renderDepotMissingBox();
 
-    const { queryNorm, filtered } = getFilteredDepotRooms();
-    updateDepotFilterAndSummary(filtered.length, queryNorm);
+    const filtered = getFilteredDepotRooms();
+    updateDepotFilterAndSummary(filtered.length);
 
-    if (depotFilter === "all" && !queryNorm) {
+    if (depotFilter === "all") {
       depotTablesContainer.classList.remove("is-single");
-      const firstHalf = depotRooms.filter((item) => item.roomNumber <= 49);
-      const secondHalf = depotRooms.filter((item) => item.roomNumber >= 50);
+      const splitIndex = Math.ceil(depotRooms.length / 2);
+      const firstHalf = depotRooms.slice(0, splitIndex);
+      const secondHalf = depotRooms.slice(splitIndex);
+      const firstTitle = firstHalf.length
+        ? `Kælderrum nr. ${firstHalf[0].roomNumber}–${firstHalf[firstHalf.length - 1].roomNumber} (${firstHalf.length} rum)`
+        : "Kælderrum";
+      const secondTitle = secondHalf.length
+        ? `Kælderrum nr. ${secondHalf[0].roomNumber}–${secondHalf[secondHalf.length - 1].roomNumber} (${secondHalf.length} rum)`
+        : "Kælderrum";
       depotTablesContainer.replaceChildren(
-        buildDepotTableCard("Kælderrum nr. 4–49", firstHalf),
-        buildDepotTableCard("Kælderrum nr. 50–89", secondHalf)
+        buildDepotTableCard(firstTitle, firstHalf),
+        buildDepotTableCard(secondTitle, secondHalf)
       );
       return;
     }
@@ -1672,15 +1751,13 @@
       const emptyBox = document.createElement("div");
       emptyBox.className = "admin-depot-empty-box";
       const message = document.createElement("p");
-      message.textContent = "Ingen kælder-/depotrum matcher din søgning eller det valgte filter.";
+      message.textContent = "Ingen kælder-/depotrum matcher det valgte filter.";
       const resetButton = document.createElement("button");
       resetButton.type = "button";
       resetButton.className = "button";
       resetButton.textContent = `Vis alle rum (${depotRooms.length})`;
       resetButton.addEventListener("click", () => {
         depotFilter = "all";
-        depotSearchQuery = "";
-        if (depotSearchInput) depotSearchInput.value = "";
         renderDepotRooms();
       });
       emptyBox.append(message, resetButton);
@@ -1690,7 +1767,7 @@
 
     const activeBtn = depotFiltersWrap?.querySelector(`[data-depot-filter="${CSS.escape(depotFilter)}"]`);
     const titleLabel = activeBtn ? activeBtn.textContent : "Filtrerede rum";
-    depotTablesContainer.replaceChildren(buildDepotTableCard(queryNorm ? `Søgeresultater (${filtered.length})` : titleLabel, filtered));
+    depotTablesContainer.replaceChildren(buildDepotTableCard(titleLabel, filtered));
   }
 
   function markDepotDirty() {
@@ -1698,6 +1775,7 @@
     if (depotSaveButton) depotSaveButton.disabled = false;
     if (depotChangeState) depotChangeState.textContent = "Du har ændringer i kælder/depotrum, som ikke er gemt";
     if (depotSaveHelp) depotSaveHelp.textContent = "Når du gemmer, starter et separat GitHub Actions-workflow. Kun depotrum/data.json bliver opdateret.";
+    updateTabDirtyIndicators();
   }
 
   function applyDepotData(data) {
@@ -1713,9 +1791,10 @@
       } else {
         depotSaveHelp.textContent = depotUpdatedAt
           ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(depotUpdatedAt))}. Alle 69 rumnumre ligger fast.`
-          : "Alle 69 rumnumre ligger fast. Vælg lejlighed, “Fyldt rum” eller tomt felt i dropdown-listen. Kun depotrum/data.json bliver opdateret her.";
+          : "Alle 69 rumnumre ligger fast. Vælg lejlighed eller “Ikke tildelt” i dropdown-listen. Kun depotrum/data.json bliver opdateret her.";
       }
     }
+    updateTabDirtyIndicators();
   }
 
   async function loadCurrentDepotData() {
@@ -1738,8 +1817,8 @@
       if (!room) return;
       room.assignment = field.value;
       renderDepotMissingBox();
-      const { queryNorm, filtered } = getFilteredDepotRooms();
-      updateDepotFilterAndSummary(filtered.length, queryNorm);
+      const filtered = getFilteredDepotRooms();
+      updateDepotFilterAndSummary(filtered.length);
       markDepotDirty();
       if (depotStatus) setStatus(depotStatus, `Rum ${room.roomNumber} er opdateret i kladden. Husk at gemme ændringerne.`);
     });
@@ -1790,13 +1869,6 @@
     });
   }
 
-  if (depotSearchInput) {
-    depotSearchInput.addEventListener("input", () => {
-      depotSearchQuery = depotSearchInput.value;
-      renderDepotRooms();
-    });
-  }
-
   function logout() {
     sessionToken = "";
     rows = [];
@@ -1816,8 +1888,6 @@
     chatbotUpdatedAt = null;
     hasUnsavedChatbotChanges = false;
     depotFilter = "all";
-    depotSearchQuery = "";
-    if (depotSearchInput) depotSearchInput.value = "";
     tokenInput.value = "";
     loginView.hidden = false;
     adminView.hidden = true;
@@ -1841,9 +1911,12 @@
     if (depotChangeState) depotChangeState.textContent = "Ingen ikke-gemte ændringer";
     if (depotStatus) setStatus(depotStatus, "");
     setStatus(loginStatus, "Du er logget ud.");
+    if (globalStatus) setStatus(globalStatus, "");
     setStatus(mainStatus, "");
     clearEditor();
     renderRows();
+    updateTabDirtyIndicators();
+    setActiveTab("parking", { updateHash: false });
   }
 
   logoutButton.addEventListener("click", () => {
@@ -1855,4 +1928,6 @@
   depotRooms = normalizeDepotRooms(DEPOT_DEFAULTS);
   updateRegistrationField();
   renderDepotRooms();
+  updateTabDirtyIndicators();
+  setActiveTab(resolveInitialTab(), { updateHash: false });
 })();
