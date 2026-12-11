@@ -15,7 +15,7 @@
     <title>Bestyrelsen | Administration</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/assets/css/main.css" />
-    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261211-depotrum-6" />
+    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261211-faner-2" />
   </head>
 
   <body class="is-preload">
@@ -92,7 +92,78 @@
               </div>
             </header>
 
-            <section class="admin-chatbot-section" aria-labelledby="chatbot-admin-heading">
+            <p id="admin-global-status" class="admin-status admin-global-status" role="status" aria-live="polite"></p>
+
+            <div class="admin-tabs" role="tablist" aria-label="Bestyrelsens administrationsfaner">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-parking"
+                class="admin-tab-btn is-active"
+                data-tab="parking"
+                aria-selected="true"
+                aria-controls="tab-panel-parking"
+              >
+                Parkering
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-price"
+                class="admin-tab-btn"
+                data-tab="price"
+                aria-selected="false"
+                aria-controls="tab-panel-price"
+                tabindex="-1"
+              >
+                Prisblad
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-cellar"
+                class="admin-tab-btn"
+                data-tab="cellar"
+                aria-selected="false"
+                aria-controls="tab-panel-cellar"
+                tabindex="-1"
+              >
+                Kælderrum
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-depot"
+                class="admin-tab-btn"
+                data-tab="depot"
+                aria-selected="false"
+                aria-controls="tab-panel-depot"
+                tabindex="-1"
+              >
+                Kælder/depotrum
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-chatbot"
+                class="admin-tab-btn"
+                data-tab="chatbot"
+                aria-selected="false"
+                aria-controls="tab-panel-chatbot"
+                tabindex="-1"
+              >
+                Chatbot
+              </button>
+            </div>
+
+            <section
+              id="tab-panel-chatbot"
+              class="admin-chatbot-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-chatbot"
+              data-tab-panel="chatbot"
+              hidden
+            >
               <header class="admin-chatbot-heading">
                 <div>
                   <h2 id="chatbot-admin-heading">Chatbot - aktivering</h2>
@@ -135,7 +206,14 @@
               </div>
             </section>
 
-            <section class="admin-price-section" aria-labelledby="price-admin-heading">
+            <section
+              id="tab-panel-price"
+              class="admin-price-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-price"
+              data-tab-panel="price"
+              hidden
+            >
               <header class="admin-price-heading">
                 <div>
                   <h2 id="price-admin-heading">Prisblad - administration</h2>
@@ -206,7 +284,14 @@
               <p id="admin-price-status" class="admin-status" role="status" aria-live="polite"></p>
             </section>
 
-            <section class="admin-cellar-section" aria-labelledby="cellar-admin-heading">
+            <section
+              id="tab-panel-cellar"
+              class="admin-cellar-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-cellar"
+              data-tab-panel="cellar"
+              hidden
+            >
               <header class="admin-cellar-heading">
                 <div>
                   <h2 id="cellar-admin-heading">Kælderrum - administration</h2>
@@ -240,31 +325,29 @@
               <p id="admin-cellar-status" class="admin-status" role="status" aria-live="polite"></p>
             </section>
 
-            <section class="admin-depot-section" aria-labelledby="depot-admin-heading">
+            <section
+              id="tab-panel-depot"
+              class="admin-depot-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-depot"
+              data-tab-panel="depot"
+              hidden
+            >
               <header class="admin-depot-heading">
                 <div>
                   <h2 id="depot-admin-heading">Kælder/depotrum</h2>
                   <p class="admin-muted">
-                    Separat oversigt over ejendommens 69 ikke betalte kælder-/depotrum. Vælg lejlighed eller status i dropdown-listen for hvert rum.
+                    Separat oversigt over ejendommens 69 ikke betalte kælder-/depotrum. Vælg lejlighed eller “Ikke tildelt” i dropdown-listen for hvert rum.
                   </p>
                 </div>
                 <button id="depot-refresh" type="button" class="button">Genindlæs kælder/depotrum</button>
               </header>
 
               <div class="admin-depot-controls">
-                <div class="admin-depot-search-wrap">
-                  <label class="admin-depot-sr-label" for="depot-search">Søg efter kælderrums nr. eller adresse</label>
-                  <input
-                    id="depot-search"
-                    type="search"
-                    placeholder="Søg nr. eller adresse (fx 42, Vigerslevvej 148) …"
-                    autocomplete="off"
-                  />
-                </div>
                 <div class="admin-depot-filters" role="group" aria-label="Filtrér kælder- og depotrum">
                   <button type="button" class="admin-depot-filter-btn is-active" data-depot-filter="all">Alle (69)</button>
                   <button type="button" class="admin-depot-filter-btn" data-depot-filter="unpaid">Tildelte lejligheder (62)</button>
-                  <button type="button" class="admin-depot-filter-btn" data-depot-filter="empty">Tomme / fyldt rum (7)</button>
+                  <button type="button" class="admin-depot-filter-btn" data-depot-filter="empty">Ikke tildelt (7)</button>
                 </div>
               </div>
 
@@ -278,7 +361,7 @@
                 <div>
                   <strong id="admin-depot-change-state">Ingen ikke-gemte ændringer</strong>
                   <p id="admin-depot-save-help" class="admin-muted">
-                    Alle 69 rumnumre ligger fast. Vælg lejlighed, “Fyldt rum” eller tomt felt i dropdown-listen. Kun depotrum/data.json bliver opdateret her.
+                    Alle 69 rumnumre ligger fast. Vælg lejlighed eller “Ikke tildelt” i dropdown-listen. Kun depotrum/data.json bliver opdateret her.
                   </p>
                 </div>
                 <button id="depot-save" type="button" class="button primary" disabled>Gem kælder/depotrum</button>
@@ -286,7 +369,13 @@
               <p id="admin-depot-status" class="admin-status" role="status" aria-live="polite"></p>
             </section>
 
-            <section class="admin-parking-section" aria-labelledby="row-editor-title">
+            <section
+              id="tab-panel-parking"
+              class="admin-parking-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-parking"
+              data-tab-panel="parking"
+            >
               <div class="admin-grid">
                 <section class="admin-editor-card" aria-labelledby="row-editor-title">
                   <h2 id="row-editor-title">Venteliste og parkeringsregistrering</h2>
@@ -442,6 +531,6 @@
       </main>
     </div>
 
-    <script src="/assets/js/bestyrelsen.js?v=20261211-depotrum-6"></script>
+    <script src="/assets/js/bestyrelsen.js?v=20261211-faner-2"></script>
   </body>
 </html>

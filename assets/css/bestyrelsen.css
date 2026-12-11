@@ -96,7 +96,85 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.25em;
-  margin-bottom: 1.5em;
+  margin-bottom: 0.9em;
+}
+
+.admin-global-status {
+  margin: 0 0 1em;
+  min-height: 0;
+}
+
+.admin-global-status:empty {
+  display: none;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.3em;
+  margin: 0 0 1.75em;
+  border-bottom: 1px solid rgba(210, 215, 217, 0.9);
+}
+
+.admin-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin: 0 0 -1px 0;
+  padding: 0.65em 1.15em;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0.3em 0.3em 0 0;
+  box-shadow: none;
+  background: transparent;
+  color: #52616b !important;
+  font-family: inherit;
+  font-size: 0.94em;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.25;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-tab-btn:hover {
+  color: #3d4449 !important;
+  background-color: rgba(160, 160, 160, 0.08);
+}
+
+.admin-tab-btn:active {
+  background-color: rgba(160, 160, 160, 0.14);
+}
+
+.admin-tab-btn.is-active,
+.admin-tab-btn[aria-selected="true"] {
+  color: #3d4449 !important;
+  font-weight: 700;
+  border-bottom-color: #f56a6a;
+  background-color: rgba(245, 106, 106, 0.045);
+}
+
+.admin-tab-btn.has-unsaved::after {
+  content: " *";
+  margin-left: 0.2em;
+  color: #c68a17;
+  font-weight: 700;
+}
+
+.admin-tab-btn:focus-visible {
+  outline: 2px solid #3d4449;
+  outline-offset: -2px;
+}
+
+.admin-tab-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .admin-toolbar h1 {
@@ -112,9 +190,24 @@
 
 .admin-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr);
+  grid-template-columns: 1fr;
   align-items: start;
   gap: 1.25em;
+}
+
+#admin-row-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1em;
+}
+
+#admin-row-form .admin-field {
+  margin-bottom: 0;
+}
+
+#admin-row-form .admin-form-actions {
+  grid-column: 1 / -1;
 }
 
 .admin-editor-card,
@@ -236,7 +329,7 @@
 }
 
 @media screen and (max-width: 980px) {
-  .admin-grid {
+  #admin-row-form {
     grid-template-columns: 1fr;
   }
 }
@@ -260,6 +353,14 @@
   .admin-toolbar-actions .button {
     flex: 1 1 auto;
     text-align: center;
+  }
+
+  .admin-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1.35em;
+    padding-bottom: 1px;
   }
 
   .admin-login-card,
@@ -309,9 +410,9 @@
 }
 
 .admin-parking-section {
-  margin-top: 2.5em;
-  padding-top: 2em;
-  border-top: 2px solid rgba(210, 215, 217, 0.65);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .admin-price-heading {
@@ -337,9 +438,33 @@
 
 .admin-price-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr);
+  grid-template-columns: 1fr;
   align-items: start;
   gap: 1.25em;
+}
+
+#price-editor-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1em;
+}
+
+#price-editor-form .admin-field {
+  margin-bottom: 0;
+}
+
+#price-editor-form > .admin-field:has(#price-description) {
+  grid-column: 1 / -1;
+}
+
+#price-editor-form > .admin-price-fields {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#price-editor-form > .admin-form-actions {
+  grid-column: 1 / -1;
 }
 
 .admin-price-fields {
@@ -391,8 +516,12 @@
 }
 
 @media screen and (max-width: 980px) {
-  .admin-price-grid {
+  #price-editor-form {
     grid-template-columns: 1fr;
+  }
+  #price-editor-form > .admin-price-fields {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -413,9 +542,9 @@
 
 /* Cellar-room administration */
 .admin-cellar-section {
-  margin-top: 2.5em;
-  padding-top: 2em;
-  border-top: 2px solid rgba(210, 215, 217, 0.65);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .admin-cellar-heading {
@@ -495,9 +624,9 @@
 
 /* Chatbot activation administration */
 .admin-chatbot-section {
-  margin-bottom: 2.5em;
-  padding-bottom: 2em;
-  border-bottom: 2px solid rgba(210, 215, 217, 0.65);
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .admin-chatbot-heading {
@@ -619,9 +748,9 @@
 
 /* Depot / unpaid basement rooms overview */
 .admin-depot-section {
-  margin-top: 2.5em;
-  padding-top: 2em;
-  border-top: 2px solid rgba(210, 215, 217, 0.65);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .admin-depot-heading {
@@ -652,22 +781,6 @@
   margin-bottom: 0.9em;
 }
 
-.admin-depot-search-wrap {
-  max-width: 460px;
-}
-
-.admin-depot-sr-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .admin-depot-filters {
   display: flex;
   flex-wrap: wrap;
@@ -681,8 +794,9 @@
   padding: 0.4em 0.85em;
   border: 1px solid rgba(160, 160, 160, 0.45);
   border-radius: 0.3em;
+  box-shadow: none;
   background: #fff;
-  color: #3d4449;
+  color: #3d4449 !important;
   font: inherit;
   font-size: 0.84em;
   font-weight: 600;
@@ -702,7 +816,7 @@
 .admin-depot-filter-btn.is-active {
   background: #3d4449;
   border-color: #3d4449;
-  color: #fff;
+  color: #fff !important;
 }
 
 .admin-depot-summary {
@@ -792,9 +906,6 @@
   .admin-depot-heading .button {
     width: 100%;
   }
-  .admin-depot-search-wrap {
-    max-width: 100%;
-  }
   .admin-depot-card {
     padding: 1.1em;
   }
@@ -802,7 +913,6 @@
     min-height: 44px;
     padding: 0.45em 0.85em;
   }
-  .admin-depot-search-wrap input,
   .admin-depot-table select {
     font-size: 16px;
     min-height: 44px;
