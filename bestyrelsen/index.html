@@ -10,12 +10,12 @@
     />
     <meta
       name="description"
-      content="Bestyrelsens administrationsside til chatbot, prisblad, kælderrum og parkeringsventeliste."
+      content="Bestyrelsens administrationsside til chatbot, prisblad, kælderrum, kælder/depotrum og parkeringsventeliste."
     />
     <title>Bestyrelsen | Administration</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/assets/css/main.css" />
-    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261126-chatbot-toggle" />
+    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261211-depotrum-6" />
   </head>
 
   <body class="is-preload">
@@ -240,6 +240,52 @@
               <p id="admin-cellar-status" class="admin-status" role="status" aria-live="polite"></p>
             </section>
 
+            <section class="admin-depot-section" aria-labelledby="depot-admin-heading">
+              <header class="admin-depot-heading">
+                <div>
+                  <h2 id="depot-admin-heading">Kælder/depotrum</h2>
+                  <p class="admin-muted">
+                    Separat oversigt over ejendommens 69 ikke betalte kælder-/depotrum. Vælg lejlighed eller status i dropdown-listen for hvert rum.
+                  </p>
+                </div>
+                <button id="depot-refresh" type="button" class="button">Genindlæs kælder/depotrum</button>
+              </header>
+
+              <div class="admin-depot-controls">
+                <div class="admin-depot-search-wrap">
+                  <label class="admin-depot-sr-label" for="depot-search">Søg efter kælderrums nr. eller adresse</label>
+                  <input
+                    id="depot-search"
+                    type="search"
+                    placeholder="Søg nr. eller adresse (fx 42, Vigerslevvej 148) …"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="admin-depot-filters" role="group" aria-label="Filtrér kælder- og depotrum">
+                  <button type="button" class="admin-depot-filter-btn is-active" data-depot-filter="all">Alle (69)</button>
+                  <button type="button" class="admin-depot-filter-btn" data-depot-filter="unpaid">Tildelte lejligheder (62)</button>
+                  <button type="button" class="admin-depot-filter-btn" data-depot-filter="empty">Tomme / fyldt rum (7)</button>
+                </div>
+              </div>
+
+              <div id="depot-missing-box" class="admin-depot-infobox" role="note" aria-live="polite"></div>
+
+              <p id="depot-summary" class="admin-depot-summary"></p>
+
+              <div id="depot-tables-container" class="admin-depot-grid"></div>
+
+              <div class="admin-save-panel admin-depot-save-panel">
+                <div>
+                  <strong id="admin-depot-change-state">Ingen ikke-gemte ændringer</strong>
+                  <p id="admin-depot-save-help" class="admin-muted">
+                    Alle 69 rumnumre ligger fast. Vælg lejlighed, “Fyldt rum” eller tomt felt i dropdown-listen. Kun depotrum/data.json bliver opdateret her.
+                  </p>
+                </div>
+                <button id="depot-save" type="button" class="button primary" disabled>Gem kælder/depotrum</button>
+              </div>
+              <p id="admin-depot-status" class="admin-status" role="status" aria-live="polite"></p>
+            </section>
+
             <section class="admin-parking-section" aria-labelledby="row-editor-title">
               <div class="admin-grid">
                 <section class="admin-editor-card" aria-labelledby="row-editor-title">
@@ -396,6 +442,6 @@
       </main>
     </div>
 
-    <script src="/assets/js/bestyrelsen.js?v=20261126-chatbot-toggle"></script>
+    <script src="/assets/js/bestyrelsen.js?v=20261211-depotrum-6"></script>
   </body>
 </html>
