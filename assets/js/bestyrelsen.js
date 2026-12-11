@@ -8,6 +8,7 @@
   const WORKFLOW_FILE = "update-data.yml";
   const PRICE_WORKFLOW_FILE = "update-price-list.yml";
   const CELLAR_WORKFLOW_FILE = "update-cellar-rooms.yml";
+  const DEPOT_WORKFLOW_FILE = "update-depot-rooms.yml";
   const CHATBOT_WORKFLOW_FILE = "update-chatbot-config.yml";
   const API_VERSION = "2026-03-10";
   const SHARED_USERNAME = "bestyrelsen";
@@ -15,15 +16,18 @@
   const RUN_NAME_PREFIX = "Update parking data ";
   const PRICE_RUN_NAME_PREFIX = "Update price list ";
   const CELLAR_RUN_NAME_PREFIX = "Update cellar rooms ";
+  const DEPOT_RUN_NAME_PREFIX = "Update depot rooms ";
   const CHATBOT_RUN_NAME_PREFIX = "Update chatbot config ";
   const API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPOSITORY}`;
   const DATA_URL = `${API_ROOT}/contents/parkering/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const PRICE_DATA_URL = `${API_ROOT}/contents/generalforsamling/prisblad.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const CELLAR_DATA_URL = `${API_ROOT}/contents/kaelderrum/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
+  const DEPOT_DATA_URL = `${API_ROOT}/contents/depotrum/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const CHATBOT_DATA_URL = `${API_ROOT}/contents/chatbot/config.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const DISPATCH_URL = `${API_ROOT}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
   const PRICE_DISPATCH_URL = `${API_ROOT}/actions/workflows/${PRICE_WORKFLOW_FILE}/dispatches`;
   const CELLAR_DISPATCH_URL = `${API_ROOT}/actions/workflows/${CELLAR_WORKFLOW_FILE}/dispatches`;
+  const DEPOT_DISPATCH_URL = `${API_ROOT}/actions/workflows/${DEPOT_WORKFLOW_FILE}/dispatches`;
   const CHATBOT_DISPATCH_URL = `${API_ROOT}/actions/workflows/${CHATBOT_WORKFLOW_FILE}/dispatches`;
   const LOCAL_CHATBOT_CONFIG_URL = "/chatbot/config/config.json";
   const LOCAL_CHATBOT_SAVE_URL = "/api/chatbot/config";
@@ -84,6 +88,16 @@
   const chatbotChangeState = document.getElementById("admin-chatbot-change-state");
   const chatbotSaveHelp = document.getElementById("admin-chatbot-save-help");
   const chatbotStatus = document.getElementById("admin-chatbot-status");
+  const depotSearchInput = document.getElementById("depot-search");
+  const depotFiltersWrap = document.querySelector(".admin-depot-filters");
+  const depotSummary = document.getElementById("depot-summary");
+  const depotMissingBox = document.getElementById("depot-missing-box");
+  const depotTablesContainer = document.getElementById("depot-tables-container");
+  const depotRefreshButton = document.getElementById("depot-refresh");
+  const depotSaveButton = document.getElementById("depot-save");
+  const depotChangeState = document.getElementById("admin-depot-change-state");
+  const depotSaveHelp = document.getElementById("admin-depot-save-help");
+  const depotStatus = document.getElementById("admin-depot-status");
 
   const ADDRESSES = Array.from(addressInput.options)
     .map((option) => option.value.trim())
@@ -126,6 +140,81 @@
     ["Skyttegårdvej 7 sttv", "Skyttegaardvej 7, st.tv"]
   ]);
 
+  const DEPOT_FILLED_LABEL = "Fyldt rum";
+  const DEPOT_DEFAULTS = [
+    { id: "depot-004", roomNumber: 4, assignment: "Vigerslevvej 148, 2.th" },
+    { id: "depot-005", roomNumber: 5, assignment: "Vigerslevvej 148, 2.tv" },
+    { id: "depot-006", roomNumber: 6, assignment: "Vigerslevvej 148, 2.mf" },
+    { id: "depot-007", roomNumber: 7, assignment: "Vigerslevvej 148, 1.mf" },
+    { id: "depot-008", roomNumber: 8, assignment: "Vigerslevvej 148, 1.tv" },
+    { id: "depot-009", roomNumber: 9, assignment: "Vigerslevvej 148, st.tv" },
+    { id: "depot-010", roomNumber: 10, assignment: "Vigerslevvej 148, st.th" },
+    { id: "depot-011", roomNumber: 11, assignment: "Vigerslevvej 148, st.mf" },
+    { id: "depot-014", roomNumber: 14, assignment: "Vigerslevvej 144, 1.mf" },
+    { id: "depot-015", roomNumber: 15, assignment: "Vigerslevvej 146, st.th" },
+    { id: "depot-016", roomNumber: 16, assignment: "Vigerslevvej 144, 1.tv" },
+    { id: "depot-017", roomNumber: 17, assignment: "Skyttegaardvej 5, 2.th" },
+    { id: "depot-018", roomNumber: 18, assignment: "Vigerslevvej 144, st.mf" },
+    { id: "depot-019", roomNumber: 19, assignment: "" },
+    { id: "depot-020", roomNumber: 20, assignment: "Vigerslevvej 146, 2.tv" },
+    { id: "depot-021", roomNumber: 21, assignment: "Vigerslevvej 146, 2.th" },
+    { id: "depot-022", roomNumber: 22, assignment: "Vigerslevvej 146, st.tv" },
+    { id: "depot-023", roomNumber: 23, assignment: "Vigerslevvej 146, 1.th" },
+    { id: "depot-024", roomNumber: 24, assignment: "Skyttegaardvej 5, st.mf" },
+    { id: "depot-025", roomNumber: 25, assignment: "Skyttegaardvej 3, 2.th" },
+    { id: "depot-026", roomNumber: 26, assignment: "Vigerslevvej 144, 2.tv" },
+    { id: "depot-027", roomNumber: 27, assignment: "Skyttegaardvej 1, 2.th" },
+    { id: "depot-028", roomNumber: 28, assignment: "Skyttegaardvej 5, 2.mf" },
+    { id: "depot-029", roomNumber: 29, assignment: "Vigerslevvej 144, 2.th" },
+    { id: "depot-030", roomNumber: 30, assignment: "Vigerslevvej 148, 1.th" },
+    { id: "depot-031", roomNumber: 31, assignment: "Vigerslevvej 144, st.th" },
+    { id: "depot-034", roomNumber: 34, assignment: "Vigerslevvej 144, 2.mf" },
+    { id: "depot-035", roomNumber: 35, assignment: "Vigerslevvej 144, st.tv" },
+    { id: "depot-036", roomNumber: 36, assignment: "Skyttegaardvej 5, 1.tv" },
+    { id: "depot-037", roomNumber: 37, assignment: "Vigerslevvej 144, 1.th" },
+    { id: "depot-038", roomNumber: 38, assignment: "Skyttegaardvej 1, 1.th" },
+    { id: "depot-039", roomNumber: 39, assignment: "Skyttegaardvej 1, st.tv" },
+    { id: "depot-040", roomNumber: 40, assignment: "Skyttegaardvej 1, st.th" },
+    { id: "depot-041", roomNumber: 41, assignment: "" },
+    { id: "depot-042", roomNumber: 42, assignment: "Skyttegaardvej 1, 2.tv" },
+    { id: "depot-043", roomNumber: 43, assignment: "Skyttegaardvej 3, 2.tv" },
+    { id: "depot-044", roomNumber: 44, assignment: "Skyttegaardvej 5, st.th" },
+    { id: "depot-047", roomNumber: 47, assignment: "Skyttegaardvej 3, 1.th" },
+    { id: "depot-048", roomNumber: 48, assignment: "Skyttegaardvej 3, 1.tv" },
+    { id: "depot-049", roomNumber: 49, assignment: "Skyttegaardvej 5, st.tv" },
+    { id: "depot-050", roomNumber: 50, assignment: "Skyttegaardvej 5, 1.mf" },
+    { id: "depot-051", roomNumber: 51, assignment: DEPOT_FILLED_LABEL },
+    { id: "depot-052", roomNumber: 52, assignment: "Skyttegaardvej 5, 2.tv" },
+    { id: "depot-053", roomNumber: 53, assignment: "Skyttegaardvej 5, 1.th" },
+    { id: "depot-054", roomNumber: 54, assignment: "Skyttegaardvej 3, st.th" },
+    { id: "depot-060", roomNumber: 60, assignment: "Skyttegaardvej 7, 2.mf" },
+    { id: "depot-061", roomNumber: 61, assignment: "Skyttegaardvej 7, 1.tv" },
+    { id: "depot-062", roomNumber: 62, assignment: "Skyttegaardvej 7, st.th" },
+    { id: "depot-063", roomNumber: 63, assignment: "Skyttegaardvej 7, 2.th" },
+    { id: "depot-064", roomNumber: 64, assignment: "Skyttegaardvej 7, 1.mf" },
+    { id: "depot-065", roomNumber: 65, assignment: "Skyttegaardvej 9, 2.tv" },
+    { id: "depot-066", roomNumber: 66, assignment: "Skyttegaardvej 7, st.tv" },
+    { id: "depot-067", roomNumber: 67, assignment: "Skyttegaardvej 11, 2.tv" },
+    { id: "depot-070", roomNumber: 70, assignment: "Skyttegaardvej 7, 2.th" },
+    { id: "depot-071", roomNumber: 71, assignment: "" },
+    { id: "depot-072", roomNumber: 72, assignment: "Skyttegaardvej 11, 1.mf" },
+    { id: "depot-073", roomNumber: 73, assignment: "Skyttegaardvej 9, 1.th" },
+    { id: "depot-074", roomNumber: 74, assignment: "Skyttegaardvej 9, st.th" },
+    { id: "depot-075", roomNumber: 75, assignment: "Skyttegaardvej 7, 1.th" },
+    { id: "depot-076", roomNumber: 76, assignment: "Skyttegaardvej 7, st.mf" },
+    { id: "depot-077", roomNumber: 77, assignment: "" },
+    { id: "depot-082", roomNumber: 82, assignment: "Skyttegaardvej 9, 1.tv" },
+    { id: "depot-083", roomNumber: 83, assignment: "" },
+    { id: "depot-084", roomNumber: 84, assignment: "Skyttegaardvej 11, st.mf" },
+    { id: "depot-085", roomNumber: 85, assignment: "Skyttegaardvej 11, st.th" },
+    { id: "depot-086", roomNumber: 86, assignment: "Skyttegaardvej 11, 1.th" },
+    { id: "depot-087", roomNumber: 87, assignment: "" },
+    { id: "depot-088", roomNumber: 88, assignment: "Skyttegaardvej 11, 1.tv" },
+    { id: "depot-089", roomNumber: 89, assignment: "Skyttegaardvej 11, 2.mf" }
+  ];
+
+  const DEPOT_ALLOWED_ASSIGNMENTS = new Set(["", DEPOT_FILLED_LABEL, ...ADDRESSES]);
+
   let sessionToken = "";
   let rows = [];
   let updatedAt = null;
@@ -136,10 +225,15 @@
   let cellarRooms = [];
   let cellarUpdatedAt = null;
   let hasUnsavedCellarChanges = false;
+  let depotRooms = [];
+  let depotUpdatedAt = null;
+  let hasUnsavedDepotChanges = false;
   let chatbotEnabled = true;
   let savedChatbotEnabled = true;
   let chatbotUpdatedAt = null;
   let hasUnsavedChatbotChanges = false;
+  let depotFilter = "all";
+  let depotSearchQuery = "";
 
   function setStatus(element, message, kind = "") {
     element.textContent = message;
@@ -325,6 +419,76 @@
       if (attempt < 4) await sleep(800);
     }
     throw new Error("Workflowet er gennemført, men GitHub har endnu ikke vist de nye kælderrumsdata. Prøv at genindlæse om et øjeblik.");
+  }
+
+  function normalizeDepotText(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/å/g, "aa")
+      .replace(/æ/g, "ae")
+      .replace(/ø/g, "oe")
+      .replace(/[.,]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const DEPOT_NORMALIZED_ADDRESS_MAP = new Map(
+    ADDRESSES.map((address) => [normalizeDepotText(address), address])
+  );
+
+  function normalizeDepotAssignment(value) {
+    const raw = String(value ?? "").trim();
+    if (!raw) return "";
+    if (normalizeDepotText(raw) === normalizeDepotText(DEPOT_FILLED_LABEL)) return DEPOT_FILLED_LABEL;
+    return DEPOT_NORMALIZED_ADDRESS_MAP.get(normalizeDepotText(raw)) || raw;
+  }
+
+  function normalizeDepotRooms(value) {
+    if (!Array.isArray(value) || value.length !== DEPOT_DEFAULTS.length) {
+      throw new Error(`Kælder-/depotrumsdataene skal indeholde præcis ${DEPOT_DEFAULTS.length} faste rum.`);
+    }
+    return DEPOT_DEFAULTS.map((fixed, index) => {
+      const item = value[index];
+      if (!item || item.id !== fixed.id || item.roomNumber !== fixed.roomNumber) {
+        throw new Error(`Kælder-/depotrum ${fixed.roomNumber} mangler eller står i forkert rækkefølge.`);
+      }
+      const assignment = normalizeDepotAssignment(item.assignment);
+      if (!DEPOT_ALLOWED_ASSIGNMENTS.has(assignment)) {
+        throw new Error(`Lejligheden eller statussen for kælder-/depotrum ${fixed.roomNumber} findes ikke på listen. Vælg en værdi fra dropdown-listen.`);
+      }
+      return { id: fixed.id, roomNumber: fixed.roomNumber, assignment };
+    });
+  }
+
+  async function fetchPublicDepotData() {
+    const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const response = await fetch(`${DEPOT_DATA_URL}&_=${cacheBuster}`, {
+      headers: { Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": API_VERSION },
+      cache: "no-store"
+    });
+    if (response.status === 404) {
+      return { rooms: normalizeDepotRooms(DEPOT_DEFAULTS), updatedAt: null, missingInRepo: true };
+    }
+    if (!response.ok) {
+      if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
+        throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse. Prøv igen om lidt.");
+      }
+      throw new Error(`Kælder/depotrum kunne ikke hentes (HTTP ${response.status}).`);
+    }
+    const parsed = await response.json();
+    if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rooms)) {
+      throw new Error("depotrum/data.json har ikke det forventede format.");
+    }
+    return { rooms: normalizeDepotRooms(parsed.rooms), updatedAt: parsed.updatedAt || null, missingInRepo: false };
+  }
+
+  async function fetchSavedDepotData(expectedUpdatedAt) {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const data = await fetchPublicDepotData();
+      if (!data.missingInRepo && data.updatedAt === expectedUpdatedAt) return data;
+      if (attempt < 4) await sleep(800);
+    }
+    throw new Error("Workflowet er gennemført, men GitHub har endnu ikke vist de nye kælder-/depotrumsdata. Prøv at genindlæse om et øjeblik.");
   }
 
   function isLocalPreviewHost() {
@@ -521,6 +685,53 @@
     if (result && Number.isInteger(result.workflow_run_id)) return waitForCellarWorkflowById(result.workflow_run_id, token);
     if (result === null) return waitForCellarWorkflowByRequestId(requestId, token);
     throw new Error("GitHub returnerede et uventet svar på kælderrumsworkflow-anmodningen.");
+  }
+
+  async function waitForDepotWorkflowById(runId, token) {
+    const startedAt = Date.now();
+    while (Date.now() - startedAt < RUN_TIMEOUT_MS) {
+      const run = await githubRequest(`${API_ROOT}/actions/runs/${encodeURIComponent(runId)}`, token);
+      if (run.status === "completed") {
+        if (run.conclusion !== "success") throw new Error(`Kælder-/depotrumworkflowet sluttede med status: ${run.conclusion || "ukendt"}. Se Actions i repositoryet bestyrelsen.`);
+        return run;
+      }
+      if (depotStatus) setStatus(depotStatus, "GitHub opdaterer kælder/depotrum …");
+      await sleep(POLL_INTERVAL_MS);
+    }
+    throw new Error("GitHub accepterede ændringerne, men kælder-/depotrumworkflowet blev ikke færdigt inden for tidsgrænsen.");
+  }
+
+  async function waitForDepotWorkflowByRequestId(requestId, token) {
+    const startedAt = Date.now();
+    const runsUrl = `${API_ROOT}/actions/workflows/${encodeURIComponent(DEPOT_WORKFLOW_FILE)}/runs?branch=${encodeURIComponent(GITHUB_BRANCH)}&event=workflow_dispatch&per_page=100`;
+    const expectedTitle = `${DEPOT_RUN_NAME_PREFIX}${requestId}`;
+    while (Date.now() - startedAt < RUN_TIMEOUT_MS) {
+      const result = await githubRequest(runsUrl, token);
+      const run = Array.isArray(result?.workflow_runs) ? result.workflow_runs.find((item) => item.display_title === expectedTitle) : null;
+      if (run) {
+        if (run.status === "completed") {
+          if (run.conclusion !== "success") throw new Error(`Kælder-/depotrumworkflowet sluttede med status: ${run.conclusion || "ukendt"}. Se Actions i repositoryet bestyrelsen.`);
+          return run;
+        }
+        if (depotStatus) setStatus(depotStatus, "GitHub opdaterer kælder/depotrum …");
+      }
+      await sleep(POLL_INTERVAL_MS);
+    }
+    throw new Error("GitHub modtog gemmeanmodningen, men kælder-/depotrumworkflowet blev ikke færdigt inden for tidsgrænsen.");
+  }
+
+  async function dispatchDepotWorkflow(token, data) {
+    const payload = JSON.stringify(data);
+    if (payload.length > 25000) throw new Error("Kælder-/depotrumsdataene er for store til at blive sendt til GitHub.");
+    const requestId = `save-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const result = await githubRequest(DEPOT_DISPATCH_URL, token, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: GITHUB_BRANCH, inputs: { payload, request_id: requestId } })
+    });
+    if (result && Number.isInteger(result.workflow_run_id)) return waitForDepotWorkflowById(result.workflow_run_id, token);
+    if (result === null) return waitForDepotWorkflowByRequestId(requestId, token);
+    throw new Error("GitHub returnerede et uventet svar på kælder-/depotrumworkflow-anmodningen.");
   }
 
   async function waitForChatbotWorkflowById(runId, token) {
@@ -927,11 +1138,11 @@
     try {
       const githubUser = await verifyGitHubToken(candidateToken);
       sessionToken = candidateToken;
-      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig()]);
+      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
       signedInAs.textContent = `GitHub-token bekræftet for ${githubUser.login}.`;
       loginView.hidden = true;
       adminView.hidden = false;
-      setStatus(mainStatus, "Du er logget ind. Chatbot, parkering, prisblad og kælderrum er indlæst.", "success");
+      setStatus(mainStatus, "Du er logget ind. Chatbot, parkering, prisblad, kælderrum og kælder/depotrum er indlæst.", "success");
     } catch (error) {
       sessionToken = "";
       setStatus(loginStatus, error.message || "Login mislykkedes.", "error");
@@ -1002,20 +1213,22 @@
   rowCancel.addEventListener("click", clearEditor);
 
   refreshButton.addEventListener("click", async () => {
-    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedChatbotChanges) && !window.confirm("Dine ikke-gemte ændringer i chatbot, parkering, prisblad eller kælderrum bliver kasseret. Vil du fortsætte?")) return;
+    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Dine ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum eller kælder/depotrum bliver kasseret. Vil du fortsætte?")) return;
     refreshButton.disabled = true;
     priceRefreshButton.disabled = true;
     cellarRefreshButton.disabled = true;
+    if (depotRefreshButton) depotRefreshButton.disabled = true;
     if (chatbotRefreshButton) chatbotRefreshButton.disabled = true;
-    setStatus(mainStatus, "Genindlæser chatbot-status, parkeringsdata, prisblad og kælderrum …");
+    setStatus(mainStatus, "Genindlæser chatbot-status, parkeringsdata, prisblad, kælderrum og kælder/depotrum …");
     try {
-      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig()]);
-      setStatus(mainStatus, "Chatbot-status, parkeringsdata, prisblad og kælderrum er genindlæst.", "success");
+      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
+      setStatus(mainStatus, "Chatbot-status, parkeringsdata, prisblad, kælderrum og kælder/depotrum er genindlæst.", "success");
     } catch (error) { setStatus(mainStatus, error.message || "Data kunne ikke genindlæses.", "error"); }
     finally {
       refreshButton.disabled = false;
       priceRefreshButton.disabled = false;
       cellarRefreshButton.disabled = false;
+      if (depotRefreshButton) depotRefreshButton.disabled = false;
       if (chatbotRefreshButton) chatbotRefreshButton.disabled = false;
     }
   });
@@ -1259,6 +1472,331 @@
     } finally { refreshButton.disabled = false; }
   });
 
+  function isDepotApartment(assignment) {
+    return Boolean(assignment && assignment !== DEPOT_FILLED_LABEL);
+  }
+
+  function matchesDepotFilter(room, filter) {
+    if (filter === "all") return true;
+    if (filter === "unpaid") return isDepotApartment(room.assignment);
+    if (filter === "empty") return !isDepotApartment(room.assignment);
+    return true;
+  }
+
+  function formatDepotAddressDisplay(address) {
+    return String(address || "").replace(/Skyttegaardvej/g, "Skyttegårdvej");
+  }
+
+  function getFilteredDepotRooms() {
+    const queryNorm = normalizeDepotText(depotSearchQuery);
+    return {
+      queryNorm,
+      filtered: depotRooms.filter((room) => {
+        if (!matchesDepotFilter(room, depotFilter)) return false;
+        if (!queryNorm) return true;
+        const searchable = normalizeDepotText(
+          `${room.roomNumber} ${room.assignment || "Ikke tildelt tomt"} ${formatDepotAddressDisplay(room.assignment)}`
+        );
+        return searchable.includes(queryNorm);
+      })
+    };
+  }
+
+  function updateDepotFilterAndSummary(filteredCount, queryNorm) {
+    const unpaidAssignedCount = depotRooms.filter((item) => isDepotApartment(item.assignment)).length;
+    const emptyCount = depotRooms.length - unpaidAssignedCount;
+
+    if (depotFiltersWrap) {
+      depotFiltersWrap.querySelectorAll("[data-depot-filter]").forEach((button) => {
+        const filterKey = button.dataset.depotFilter;
+        button.classList.toggle("is-active", filterKey === depotFilter);
+        if (filterKey === "all") button.textContent = `Alle (${depotRooms.length})`;
+        else if (filterKey === "unpaid") button.textContent = `Tildelte lejligheder (${unpaidAssignedCount})`;
+        else if (filterKey === "empty") button.textContent = `Tomme / fyldt rum (${emptyCount})`;
+      });
+    }
+
+    if (!depotSummary) return;
+    if (depotFilter === "all" && !queryNorm) {
+      depotSummary.textContent =
+        `Viser alle ${depotRooms.length} ikke betalte rum · ${unpaidAssignedCount} tildelte lejlighedsrum · ${emptyCount} tomme/fyldt rum`;
+    } else {
+      depotSummary.textContent = `Viser ${filteredCount} af ${depotRooms.length} kælder-/depotrum`;
+    }
+  }
+
+  function buildDepotTableCard(title, roomsList) {
+    const card = document.createElement("section");
+    card.className = "admin-depot-card";
+
+    if (title) {
+      const heading = document.createElement("h3");
+      heading.className = "admin-depot-card-title";
+      heading.textContent = title;
+      card.appendChild(heading);
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "admin-table-wrap";
+
+    const table = document.createElement("table");
+    table.className = "admin-table admin-depot-table";
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    ["Nr.", "Lejlighed / status"].forEach((label) => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    roomsList.forEach((room) => {
+      const tr = document.createElement("tr");
+      tr.dataset.roomId = room.id;
+
+      const numCell = document.createElement("td");
+      numCell.textContent = String(room.roomNumber);
+
+      const assignCell = document.createElement("td");
+      const assignSelect = document.createElement("select");
+      assignSelect.setAttribute("aria-label", `Lejlighed eller status for rum ${room.roomNumber}`);
+      assignSelect.dataset.depotField = "assignment";
+      assignSelect.dataset.roomId = room.id;
+
+      const emptyOption = document.createElement("option");
+      emptyOption.value = "";
+      emptyOption.textContent = "Ikke tildelt / tomt";
+      assignSelect.appendChild(emptyOption);
+
+      const filledOption = document.createElement("option");
+      filledOption.value = DEPOT_FILLED_LABEL;
+      filledOption.textContent = DEPOT_FILLED_LABEL;
+      assignSelect.appendChild(filledOption);
+
+      ADDRESSES.forEach((address) => {
+        const option = document.createElement("option");
+        option.value = address;
+        option.textContent = formatDepotAddressDisplay(address);
+        assignSelect.appendChild(option);
+      });
+
+      assignSelect.value = room.assignment;
+      assignCell.appendChild(assignSelect);
+
+      tr.append(numCell, assignCell);
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    card.appendChild(wrap);
+    return card;
+  }
+
+  function renderDepotMissingBox() {
+    if (!depotMissingBox) return;
+    const assignedRoomsByAddress = new Map();
+    depotRooms.forEach((room) => {
+      if (!isDepotApartment(room.assignment)) return;
+      const key = normalizeDepotText(room.assignment);
+      if (!assignedRoomsByAddress.has(key)) assignedRoomsByAddress.set(key, []);
+      assignedRoomsByAddress.get(key).push(room.roomNumber);
+    });
+
+    const missingAddresses = ADDRESSES.filter((address) => !assignedRoomsByAddress.has(normalizeDepotText(address)));
+    const duplicates = [];
+    assignedRoomsByAddress.forEach((numbers, key) => {
+      if (numbers.length > 1) {
+        const sample = depotRooms.find((room) => normalizeDepotText(room.assignment) === key);
+        duplicates.push({ address: sample ? formatDepotAddressDisplay(sample.assignment) : key, numbers });
+      }
+    });
+
+    const title = document.createElement("p");
+    title.className = "admin-depot-infobox-title";
+    title.textContent = missingAddresses.length
+      ? `Ejerlejligheder uden tildelt rum i oversigten (${missingAddresses.length} ud af ${ADDRESSES.length}):`
+      : `Alle ${ADDRESSES.length} ejerlejligheder har et tildelt rum i oversigten.`;
+
+    const children = [title];
+
+    if (missingAddresses.length > 0) {
+      const list = document.createElement("ul");
+      list.className = "admin-depot-infobox-list";
+      missingAddresses.forEach((address) => {
+        const li = document.createElement("li");
+        li.textContent = formatDepotAddressDisplay(address);
+        list.appendChild(li);
+      });
+      children.push(list);
+    }
+
+    if (duplicates.length > 0) {
+      const note = document.createElement("p");
+      note.className = "admin-depot-infobox-note";
+      const dupText = duplicates
+        .map((item) => `${item.address} (opført på nr. ${item.numbers.join(" og ")})`)
+        .join("; ");
+      note.textContent = `Bemærk dublet i listen: ${dupText}.`;
+      children.push(note);
+    }
+
+    depotMissingBox.replaceChildren(...children);
+  }
+
+  function renderDepotRooms() {
+    if (!depotTablesContainer || !depotSummary) return;
+    renderDepotMissingBox();
+
+    const { queryNorm, filtered } = getFilteredDepotRooms();
+    updateDepotFilterAndSummary(filtered.length, queryNorm);
+
+    if (depotFilter === "all" && !queryNorm) {
+      depotTablesContainer.classList.remove("is-single");
+      const firstHalf = depotRooms.filter((item) => item.roomNumber <= 49);
+      const secondHalf = depotRooms.filter((item) => item.roomNumber >= 50);
+      depotTablesContainer.replaceChildren(
+        buildDepotTableCard("Kælderrum nr. 4–49", firstHalf),
+        buildDepotTableCard("Kælderrum nr. 50–89", secondHalf)
+      );
+      return;
+    }
+
+    depotTablesContainer.classList.add("is-single");
+
+    if (filtered.length === 0) {
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "admin-depot-empty-box";
+      const message = document.createElement("p");
+      message.textContent = "Ingen kælder-/depotrum matcher din søgning eller det valgte filter.";
+      const resetButton = document.createElement("button");
+      resetButton.type = "button";
+      resetButton.className = "button";
+      resetButton.textContent = `Vis alle rum (${depotRooms.length})`;
+      resetButton.addEventListener("click", () => {
+        depotFilter = "all";
+        depotSearchQuery = "";
+        if (depotSearchInput) depotSearchInput.value = "";
+        renderDepotRooms();
+      });
+      emptyBox.append(message, resetButton);
+      depotTablesContainer.replaceChildren(emptyBox);
+      return;
+    }
+
+    const activeBtn = depotFiltersWrap?.querySelector(`[data-depot-filter="${CSS.escape(depotFilter)}"]`);
+    const titleLabel = activeBtn ? activeBtn.textContent : "Filtrerede rum";
+    depotTablesContainer.replaceChildren(buildDepotTableCard(queryNorm ? `Søgeresultater (${filtered.length})` : titleLabel, filtered));
+  }
+
+  function markDepotDirty() {
+    hasUnsavedDepotChanges = true;
+    if (depotSaveButton) depotSaveButton.disabled = false;
+    if (depotChangeState) depotChangeState.textContent = "Du har ændringer i kælder/depotrum, som ikke er gemt";
+    if (depotSaveHelp) depotSaveHelp.textContent = "Når du gemmer, starter et separat GitHub Actions-workflow. Kun depotrum/data.json bliver opdateret.";
+  }
+
+  function applyDepotData(data) {
+    depotRooms = normalizeDepotRooms(data.rooms);
+    depotUpdatedAt = data.updatedAt || null;
+    hasUnsavedDepotChanges = false;
+    renderDepotRooms();
+    if (depotSaveButton) depotSaveButton.disabled = true;
+    if (depotChangeState) depotChangeState.textContent = "Ingen ikke-gemte ændringer";
+    if (depotSaveHelp) {
+      if (data.missingInRepo) {
+        depotSaveHelp.textContent = "Viser standardoversigten. Læg depotrum/data.json og update-depot-rooms.yml i repositoryet bestyrelsen for at gemme ændringer via GitHub Actions.";
+      } else {
+        depotSaveHelp.textContent = depotUpdatedAt
+          ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(depotUpdatedAt))}. Alle 69 rumnumre ligger fast.`
+          : "Alle 69 rumnumre ligger fast. Vælg lejlighed, “Fyldt rum” eller tomt felt i dropdown-listen. Kun depotrum/data.json bliver opdateret her.";
+      }
+    }
+  }
+
+  async function loadCurrentDepotData() {
+    const data = await fetchPublicDepotData();
+    applyDepotData(data);
+    if (depotStatus) {
+      if (data.missingInRepo) {
+        setStatus(depotStatus, "Standardoversigten er indlæst. Læg depotrum/data.json og update-depot-rooms.yml i repositoryet bestyrelsen for at gemme live.", "");
+      } else {
+        setStatus(depotStatus, "Alle 69 kælder-/depotrum er indlæst fra repositoryet bestyrelsen.", "success");
+      }
+    }
+  }
+
+  if (depotTablesContainer) {
+    depotTablesContainer.addEventListener("change", (event) => {
+      const field = event.target.closest('select[data-depot-field="assignment"][data-room-id]');
+      if (!field) return;
+      const room = depotRooms.find((item) => item.id === field.dataset.roomId);
+      if (!room) return;
+      room.assignment = field.value;
+      renderDepotMissingBox();
+      const { queryNorm, filtered } = getFilteredDepotRooms();
+      updateDepotFilterAndSummary(filtered.length, queryNorm);
+      markDepotDirty();
+      if (depotStatus) setStatus(depotStatus, `Rum ${room.roomNumber} er opdateret i kladden. Husk at gemme ændringerne.`);
+    });
+  }
+
+  if (depotRefreshButton) {
+    depotRefreshButton.addEventListener("click", async () => {
+      if (hasUnsavedDepotChanges && !window.confirm("Dine ikke-gemte ændringer i kælder/depotrum bliver kasseret. Vil du fortsætte?")) return;
+      depotRefreshButton.disabled = true;
+      if (depotStatus) setStatus(depotStatus, "Genindlæser kælder/depotrum …");
+      try { await loadCurrentDepotData(); }
+      catch (error) { if (depotStatus) setStatus(depotStatus, error.message || "Kælder/depotrum kunne ikke genindlæses.", "error"); }
+      finally { depotRefreshButton.disabled = false; }
+    });
+  }
+
+  if (depotSaveButton) {
+    depotSaveButton.addEventListener("click", async () => {
+      if (!sessionToken || !hasUnsavedDepotChanges) return;
+      depotSaveButton.disabled = true;
+      if (depotRefreshButton) depotRefreshButton.disabled = true;
+      if (depotStatus) setStatus(depotStatus, "Sender kælder-/depotrumsændringerne til GitHub Actions …");
+      try {
+        const nextData = {
+          schemaVersion: 1,
+          updatedAt: new Date().toISOString(),
+          rooms: normalizeDepotRooms(depotRooms)
+        };
+        await dispatchDepotWorkflow(sessionToken, nextData);
+        const savedData = await fetchSavedDepotData(nextData.updatedAt);
+        applyDepotData(savedData);
+        if (depotStatus) setStatus(depotStatus, "Kælder/depotrum er gemt. Kun depotrum/data.json er opdateret.", "success");
+      } catch (error) {
+        depotSaveButton.disabled = !hasUnsavedDepotChanges;
+        if (depotStatus) setStatus(depotStatus, error.message || "Kælder/depotrum kunne ikke gemmes.", "error");
+      } finally {
+        if (depotRefreshButton) depotRefreshButton.disabled = false;
+      }
+    });
+  }
+
+  if (depotFiltersWrap) {
+    depotFiltersWrap.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-depot-filter]");
+      if (!button) return;
+      depotFilter = button.dataset.depotFilter || "all";
+      renderDepotRooms();
+    });
+  }
+
+  if (depotSearchInput) {
+    depotSearchInput.addEventListener("input", () => {
+      depotSearchQuery = depotSearchInput.value;
+      renderDepotRooms();
+    });
+  }
+
   function logout() {
     sessionToken = "";
     rows = [];
@@ -1270,10 +1808,16 @@
     cellarRooms = [];
     cellarUpdatedAt = null;
     hasUnsavedCellarChanges = false;
+    depotRooms = normalizeDepotRooms(DEPOT_DEFAULTS);
+    depotUpdatedAt = null;
+    hasUnsavedDepotChanges = false;
     chatbotEnabled = true;
     savedChatbotEnabled = true;
     chatbotUpdatedAt = null;
     hasUnsavedChatbotChanges = false;
+    depotFilter = "all";
+    depotSearchQuery = "";
+    if (depotSearchInput) depotSearchInput.value = "";
     tokenInput.value = "";
     loginView.hidden = false;
     adminView.hidden = true;
@@ -1282,6 +1826,7 @@
     saveButton.disabled = true;
     priceSaveButton.disabled = true;
     cellarSaveButton.disabled = true;
+    if (depotSaveButton) depotSaveButton.disabled = true;
     if (chatbotSaveButton) chatbotSaveButton.disabled = true;
     renderChatbotRadios();
     updateChatbotDirtyState();
@@ -1292,6 +1837,9 @@
     renderCellarRooms();
     cellarChangeState.textContent = "Ingen ikke-gemte ændringer";
     setStatus(cellarStatus, "");
+    renderDepotRooms();
+    if (depotChangeState) depotChangeState.textContent = "Ingen ikke-gemte ændringer";
+    if (depotStatus) setStatus(depotStatus, "");
     setStatus(loginStatus, "Du er logget ud.");
     setStatus(mainStatus, "");
     clearEditor();
@@ -1299,10 +1847,12 @@
   }
 
   logoutButton.addEventListener("click", () => {
-    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedChatbotChanges) && !window.confirm("Du har ikke-gemte ændringer i chatbot, parkering, prisblad eller kælderrum. Log ud alligevel?")) return;
+    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Du har ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum eller kælder/depotrum. Log ud alligevel?")) return;
     logout();
   });
 
   window.addEventListener("pagehide", () => { sessionToken = ""; });
+  depotRooms = normalizeDepotRooms(DEPOT_DEFAULTS);
   updateRegistrationField();
+  renderDepotRooms();
 })();
