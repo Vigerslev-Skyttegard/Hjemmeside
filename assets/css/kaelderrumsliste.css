@@ -1,0 +1,207 @@
+/* Midlertidig formular til indberetning af kælderrum */
+
+.kaelderliste-intro {
+  max-width: 62ch;
+}
+
+.kaelderliste-notice {
+  max-width: 720px;
+  margin-top: 1.25em;
+  padding: 1.1em 1.25em;
+  background: #fff5f5;
+  border: 1px solid #f5b5b5;
+  border-left: 4px solid #f56a6a;
+  border-radius: 0.375em;
+  color: #3d4449;
+}
+
+.kaelderliste-notice p {
+  margin: 0 0 0.65em 0;
+  font-size: 0.96em;
+  line-height: 1.6;
+}
+
+.kaelderliste-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.kaelderliste-section {
+  padding-top: 0.5em;
+}
+
+.kaelderliste-card {
+  max-width: 720px;
+}
+
+.kaelderliste-lead {
+  color: #5a636a;
+  margin-bottom: 1.5em;
+}
+
+.kaelderliste-lead code {
+  font-family: inherit;
+  font-weight: 700;
+  color: #3d4449;
+  background: #f4f6f8;
+  border: 1px solid rgba(210, 215, 217, 0.85);
+  border-radius: 0.25em;
+  padding: 0.1em 0.45em;
+}
+
+.kaelderliste-form {
+  gap: 1.35em;
+}
+
+.kaelderliste-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.kaelderliste-step-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.kaelderliste-step-label label {
+  margin-bottom: 0;
+}
+
+.kaelderliste-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 0.25em;
+  background: #f56a6a;
+  color: #ffffff;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.kaelderliste-step.is-locked .kaelderliste-step-num {
+  background: #9ca3af;
+}
+
+.kaelderliste-form select:disabled {
+  background-color: #f4f6f8;
+  color: #7f888f;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.kaelderliste-hint {
+  margin: 0;
+  font-size: 0.88em;
+  color: #7f888f;
+}
+
+.kaelderliste-preview {
+  background: #f8fafc;
+  border: 1px solid rgba(210, 215, 217, 0.9);
+  border-left: 4px solid #f56a6a;
+  border-radius: 0.375em;
+  padding: 1.25em;
+}
+
+.kaelderliste-preview[hidden] {
+  display: none;
+}
+
+.kaelderliste-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  color: #3d4449;
+  margin-bottom: 0.85em;
+}
+
+.kaelderliste-preview-header .icon {
+  color: #f56a6a;
+}
+
+.kaelderliste-preview-list {
+  margin: 0 0 1.1em 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.kaelderliste-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em 0.9em;
+  padding: 0.55em 0.75em;
+  background: #ffffff;
+  border: 1px solid rgba(210, 215, 217, 0.7);
+  border-radius: 0.25em;
+}
+
+.kaelderliste-preview-row dt {
+  min-width: 5.5em;
+  margin: 0;
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7f888f;
+}
+
+.kaelderliste-preview-row dd {
+  margin: 0;
+  font-weight: 700;
+  color: #3d4449;
+  font-variant-numeric: tabular-nums;
+}
+
+.kaelderliste-preview-code {
+  color: #1f2937;
+}
+
+.kaelderliste-confirm-box {
+  padding-top: 0.75em;
+  border-top: 1px solid rgba(210, 215, 217, 0.75);
+}
+
+.kaelderliste-error {
+  margin: 0;
+  padding: 0.75em 1em;
+  border-radius: 0.375em;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.92em;
+}
+
+.kaelderliste-error[hidden] {
+  display: none;
+}
+
+.kaelderliste-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.kaelderliste-actions .button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 600px) {
+  .kaelderliste-preview {
+    padding: 1em;
+  }
+
+  .kaelderliste-actions .button {
+    width: 100%;
+  }
+}

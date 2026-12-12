@@ -769,6 +769,13 @@
   margin-bottom: 0;
 }
 
+.admin-depot-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  flex: 0 0 auto;
+}
+
 .admin-depot-heading .button {
   margin: 0;
   flex: 0 0 auto;
@@ -901,6 +908,9 @@
 @media screen and (max-width: 736px) {
   .admin-depot-heading {
     align-items: stretch;
+    flex-direction: column;
+  }
+  .admin-depot-heading-actions {
     flex-direction: column;
   }
   .admin-depot-heading .button {
