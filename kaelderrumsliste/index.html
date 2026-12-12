@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Midlertidig indberetning af kælderrum for ejerlejligheder i Ejerforeningen Skyttegårdvej 1-11 og Vigerslevvej 144-148."
+    />
+    <title>Kælderrumsliste | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/contact-form.css" />
+    <link rel="stylesheet" href="/assets/css/kaelderrumsliste.css" />
+  </head>
+  <body class="is-preload">
+    <div id="wrapper">
+      <main id="main">
+        <div class="inner">
+          <header id="header">
+            <a href="/" class="logo"><strong>Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148</strong></a>
+          </header>
+
+          <section id="banner">
+            <div class="content">
+              <header>
+                <h1>Kælderrumsliste</h1>
+                <p>Midlertidig indberetning af hvilket kælderrum der hører til din ejerlejlighed.</p>
+              </header>
+              <p class="kaelderliste-intro">
+                Vælg først din lejlighedsadresse, vælg derefter det kælderrum der hører til lejligheden,
+                og bekræft dit valg inden du sender e-mailen til bestyrelsen.
+              </p>
+
+              <div class="kaelderliste-notice" role="note">
+                <p>
+                  <strong>Hvorfor indsamler vi oplysningerne?</strong> Igennem mange år har der været rod i
+                  kælderrummene i forhold til, hvem der har hvilke rum – nogle har flere rum, mens andre slet
+                  ikke har et kælderrum. Det er af den grund, at vi netop nu begynder at rette op på det.
+                </p>
+                <p>
+                  <strong>Tidsfrist frem til marts måned:</strong> Processen løber frem til marts måned
+                  (medmindre alle har meldt ind før). <strong>Efter marts måned bliver låsen klippet på
+                  de kælderrum, som ikke er blevet oplyst, og indholdet sendes til storskrald.</strong>
+                  Ejerforeningen vil herefter opsætte sin egen lås på disse kælderrum, så de kan tildeles
+                  til de ejere, der ikke har et kælderrum.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="kaelderliste-section" aria-labelledby="kaelderliste-form-title">
+            <div class="contact-card-box kaelderliste-card">
+              <div>
+                <h2 id="kaelderliste-form-title">Tilkendegiv dit kælderrum</h2>
+                <p class="kaelderliste-lead">
+                  Formularen åbner en færdigudfyldt e-mail til <strong>bestyrelsen@skyttegaardvej.dk</strong>
+                  med emnet <code>Kælderrumsliste</code>.
+                </p>
+
+                <form id="kaelderliste-form" class="info-contact-form kaelderliste-form" novalidate>
+                  <div class="kaelderliste-step">
+                    <div class="kaelderliste-step-label">
+                      <span class="kaelderliste-step-num" aria-hidden="true">1</span>
+                      <label for="kaelderliste-address">Vælg din adresse</label>
+                    </div>
+                    <select id="kaelderliste-address" name="address" required>
+                      <option value="">Vælg din adresse …</option>
+                    </select>
+                  </div>
+
+                  <div class="kaelderliste-step" id="kaelderliste-room-step">
+                    <div class="kaelderliste-step-label">
+                      <span class="kaelderliste-step-num" aria-hidden="true">2</span>
+                      <label for="kaelderliste-room">Vælg dit kælderrum</label>
+                    </div>
+                    <select id="kaelderliste-room" name="room" required disabled aria-describedby="kaelderliste-room-hint">
+                      <option value="">Vælg først din adresse …</option>
+                    </select>
+                    <p id="kaelderliste-room-hint" class="kaelderliste-hint">
+                      Du skal vælge din adresse først, før du kan vælge kælderrumsnummer.
+                    </p>
+                  </div>
+
+                  <div id="kaelderliste-preview" class="kaelderliste-preview" hidden>
+                    <div class="kaelderliste-preview-header">
+                      <span class="icon solid fa-envelope-open-text" aria-hidden="true"></span>
+                      <strong>Kontrollér oplysningerne før afsendelse</strong>
+                    </div>
+                    <dl class="kaelderliste-preview-list">
+                      <div class="kaelderliste-preview-row">
+                        <dt>Emne</dt>
+                        <dd id="kaelderliste-preview-subject">Kælderrumsliste</dd>
+                      </div>
+                      <div class="kaelderliste-preview-row">
+                        <dt>Indhold</dt>
+                        <dd id="kaelderliste-preview-body" class="kaelderliste-preview-code"></dd>
+                      </div>
+                    </dl>
+
+                    <div class="kaelderliste-confirm-box">
+                      <input
+                        type="checkbox"
+                        id="kaelderliste-confirm"
+                        name="confirm"
+                        disabled
+                        required
+                      />
+                      <label for="kaelderliste-confirm" id="kaelderliste-confirm-label" class="info-contact-checkbox-label">
+                        Jeg bekræfter, at jeg har valgt den rigtige adresse og det rigtige kælderrum.
+                      </label>
+                    </div>
+                  </div>
+
+                  <p id="kaelderliste-error" class="kaelderliste-error" role="alert" hidden></p>
+
+                  <div class="kaelderliste-actions">
+                    <button
+                      type="submit"
+                      id="kaelderliste-submit"
+                      class="button primary icon solid fa-paper-plane"
+                    >
+                      Send til bestyrelsen
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="kaelderliste-status" class="info-contact-status" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside id="sidebar" aria-label="Navigation og kontakt"></aside>
+    </div>
+
+    <script src="/assets/js/jquery.min.js"></script>
+    <script src="/assets/js/browser.min.js"></script>
+    <script src="/assets/js/breakpoints.min.js"></script>
+    <script src="/assets/js/util.js"></script>
+    <script src="/assets/js/load-sidebar.js"></script>
+    <script src="/assets/js/kaelderrumsliste.js"></script>
+  </body>
+</html>
