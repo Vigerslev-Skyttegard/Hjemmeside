@@ -244,6 +244,7 @@
   function renderTable(data, roomsData) {
     validateData(data);
 
+    const showAddresses = roomsData ? roomsData.showAddresses !== false : true;
     const activeRows = data.rows
       .filter((item) => !isEmpty(item.waitlist))
       .sort((a, b) => {
@@ -265,25 +266,33 @@
       return;
     }
 
+    const visibleColumns = showAddresses
+      ? COLUMNS
+      : [{ key: "position", label: "Plads" }, ...COLUMNS.filter((column) => column.key !== "address")];
+
     const table = document.createElement("table");
-    table.className = "kaelderrum-waitlist-table";
+    table.className = showAddresses ? "kaelderrum-waitlist-table" : "kaelderrum-waitlist-table kaelderrum-waitlist-table--no-addresses";
     table.setAttribute("aria-label", "Venteliste til kælderrum");
 
     const thead = document.createElement("thead");
     const headingRow = document.createElement("tr");
-    COLUMNS.forEach((column) => headingRow.appendChild(createCell("th", column.label)));
+    visibleColumns.forEach((column) => headingRow.appendChild(createCell("th", column.label)));
     thead.append(headingRow);
 
     const tbody = document.createElement("tbody");
-    activeRows.forEach((item) => {
+    activeRows.forEach((item, index) => {
       const row = document.createElement("tr");
-      COLUMNS.forEach((column) => {
+      visibleColumns.forEach((column) => {
+        if (column.key === "position") {
+          row.append(createCell("td", String(index + 1), "kaelderrum-waitlist-cell-position"));
+          return;
+        }
         const value = String(item[column.key] ?? "").trim();
         const isAddress = column.key === "address";
         const cell = createCell(
           "td",
-          isAddress ? value : value,
-          isAddress ? "" : classifyValue(value)
+          value,
+          isAddress ? "kaelderrum-waitlist-cell-address" : classifyValue(value)
         );
         row.append(cell);
       });
@@ -291,7 +300,15 @@
     });
 
     table.append(thead, tbody);
-    tableWrap.replaceChildren(cards, table);
+    const children = [cards];
+    if (!showAddresses) {
+      const privacyNote = document.createElement("p");
+      privacyNote.className = "kaelderrum-waitlist-privacy-note";
+      privacyNote.textContent = "Adresser er skjult i den offentlige oversigt.";
+      children.push(privacyNote);
+    }
+    children.push(table);
+    tableWrap.replaceChildren(...children);
     tableWrap.setAttribute("aria-busy", "false");
     updatedLabel.textContent = formatUpdatedAt(data.updatedAt);
   }

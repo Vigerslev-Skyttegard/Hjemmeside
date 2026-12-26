@@ -62,6 +62,7 @@
   const rowCancel = document.getElementById("admin-row-cancel");
   const rowsBody = document.getElementById("admin-rows");
   const rowCount = document.getElementById("admin-row-count");
+  const parkingAddressToggle = document.getElementById("parking-address-toggle");
   const changeState = document.getElementById("admin-change-state");
   const saveHelp = document.getElementById("admin-save-help");
   const saveButton = document.getElementById("admin-save");
@@ -88,6 +89,7 @@
   const priceStatus = document.getElementById("admin-price-status");
   const cellarRowsBody = document.getElementById("admin-cellar-rows");
   const cellarRateSummary = document.getElementById("admin-cellar-rate-summary");
+  const cellarAddressToggle = document.getElementById("cellar-address-toggle");
   const cellarSaveButton = document.getElementById("cellar-save");
   const cellarRefreshButton = document.getElementById("cellar-refresh");
   const cellarChangeState = document.getElementById("admin-cellar-change-state");
@@ -242,6 +244,10 @@
   let sessionToken = "";
   let rows = [];
   let updatedAt = null;
+  let parkingShowAddresses = true;
+  let savedParkingShowAddresses = true;
+  let parkingHasShowAddressesField = false;
+  let hasParkingRowChanges = false;
   let hasUnsavedChanges = false;
   let priceRows = [];
   let priceUpdatedAt = null;
@@ -249,6 +255,10 @@
   const pricing = window.EfoCellarPricing;
   let cellarRooms = [];
   let cellarUpdatedAt = null;
+  let cellarShowAddresses = true;
+  let savedCellarShowAddresses = true;
+  let cellarHasShowAddressesField = false;
+  let hasCellarRoomChanges = false;
   let hasUnsavedCellarChanges = false;
   let cellarWaitlistRows = [];
   let cellarWaitlistUpdatedAt = null;
@@ -401,7 +411,12 @@
     if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rows)) {
       throw new Error("data.json har ikke det forventede format.");
     }
-    return { rows: normalizeRows(parsed.rows), updatedAt: parsed.updatedAt || null };
+    return {
+      rows: normalizeRows(parsed.rows),
+      updatedAt: parsed.updatedAt || null,
+      showAddresses: parsed.showAddresses !== false,
+      hasShowAddressesField: typeof parsed.showAddresses === "boolean"
+    };
   }
 
   async function fetchSavedData(expectedUpdatedAt) {
@@ -539,7 +554,12 @@
     }
     const parsed = await response.json();
     if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rooms)) throw new Error("kaelderrum/data.json har ikke det forventede format.");
-    return { rooms: normalizeCellarRooms(parsed.rooms), updatedAt: parsed.updatedAt || null };
+    return {
+      rooms: normalizeCellarRooms(parsed.rooms),
+      updatedAt: parsed.updatedAt || null,
+      showAddresses: parsed.showAddresses !== false,
+      hasShowAddressesField: typeof parsed.showAddresses === "boolean"
+    };
   }
 
   async function fetchSavedCellarData(expectedUpdatedAt) {
@@ -1058,12 +1078,42 @@
     }
   }
 
-  function markDirty() {
-    hasUnsavedChanges = true;
-    saveButton.disabled = false;
-    changeState.textContent = "Du har ændringer, som ikke er gemt";
-    saveHelp.textContent = "Når du gemmer, starter et kontrolleret GitHub Actions-workflow. Det opdaterer kun parkeringsoversigtens data.json.";
+  function renderVisibilityToggle(button, visible) {
+    if (!button) return;
+    const isVisible = visible !== false;
+    button.setAttribute("aria-checked", isVisible ? "true" : "false");
+    const label = button.querySelector(".admin-visibility-state");
+    if (label) {
+      label.textContent = isVisible ? "Adresser vises" : "Adresser skjules";
+    }
+  }
+
+  function renderParkingVisibilityToggle() {
+    renderVisibilityToggle(parkingAddressToggle, parkingShowAddresses);
+  }
+
+  function getSavedParkingHelpText() {
+    return updatedAt
+      ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(updatedAt))}.`
+      : "Standardoversigten indeholder alle 69 boliger med tomme felter.";
+  }
+
+  function syncParkingDirtyState() {
+    hasUnsavedChanges = hasParkingRowChanges || parkingShowAddresses !== savedParkingShowAddresses;
+    saveButton.disabled = !hasUnsavedChanges;
+    if (hasUnsavedChanges) {
+      changeState.textContent = "Du har ændringer, som ikke er gemt";
+      saveHelp.textContent = "Når du gemmer, starter et kontrolleret GitHub Actions-workflow. Det opdaterer kun parkeringsoversigtens data.json.";
+    } else {
+      changeState.textContent = "Ingen ikke-gemte ændringer";
+      saveHelp.textContent = getSavedParkingHelpText();
+    }
     updateTabDirtyIndicators();
+  }
+
+  function markDirty() {
+    hasParkingRowChanges = true;
+    syncParkingDirtyState();
   }
 
   function clearEditor() {
@@ -1108,15 +1158,14 @@
   function applyData(data) {
     rows = normalizeRows(data.rows);
     updatedAt = data.updatedAt || null;
-    hasUnsavedChanges = false;
+    savedParkingShowAddresses = data.showAddresses !== false;
+    parkingShowAddresses = savedParkingShowAddresses;
+    parkingHasShowAddressesField = Boolean(data.hasShowAddressesField);
+    hasParkingRowChanges = false;
     clearEditor();
     renderRows();
-    saveButton.disabled = true;
-    changeState.textContent = "Ingen ikke-gemte ændringer";
-    saveHelp.textContent = updatedAt
-      ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(updatedAt))}.`
-      : "Standardoversigten indeholder alle 69 boliger med tomme felter.";
-    updateTabDirtyIndicators();
+    renderParkingVisibilityToggle();
+    syncParkingDirtyState();
   }
 
   function formatAdminPrice(row) {
@@ -1303,25 +1352,44 @@
     cellarRowsBody.replaceChildren(fragment);
   }
 
-  function markCellarDirty() {
-    hasUnsavedCellarChanges = true;
-    cellarSaveButton.disabled = false;
-    cellarChangeState.textContent = "Du har kælderrumsændringer, som ikke er gemt";
-    cellarSaveHelp.textContent = "Gemningen opdaterer kun kaelderrum/data.json. Lokalerne har faste m²-størrelser; ændr den fælles m²-pris i prisbladet via posten “Leje af kælderrum”.";
+  function renderCellarVisibilityToggle() {
+    renderVisibilityToggle(cellarAddressToggle, cellarShowAddresses);
+  }
+
+  function getSavedCellarHelpText() {
+    return cellarUpdatedAt
+      ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(cellarUpdatedAt))}. Lokalenumre og m²-størrelser er faste.`
+      : "Alle 11 lokaler og deres m²-størrelser er faste. En tom adresse betyder ledigt; en udfyldt adresse betyder udlejet.";
+  }
+
+  function syncCellarDirtyState() {
+    hasUnsavedCellarChanges = hasCellarRoomChanges || cellarShowAddresses !== savedCellarShowAddresses;
+    cellarSaveButton.disabled = !hasUnsavedCellarChanges;
+    if (hasUnsavedCellarChanges) {
+      cellarChangeState.textContent = "Du har kælderrumsændringer, som ikke er gemt";
+      cellarSaveHelp.textContent = "Gemningen opdaterer kun kaelderrum/data.json. Lokalerne har faste m²-størrelser; ændr den fælles m²-pris i prisbladet via posten “Leje af kælderrum”.";
+    } else {
+      cellarChangeState.textContent = "Ingen ikke-gemte ændringer";
+      cellarSaveHelp.textContent = getSavedCellarHelpText();
+    }
     updateTabDirtyIndicators();
+  }
+
+  function markCellarDirty() {
+    hasCellarRoomChanges = true;
+    syncCellarDirtyState();
   }
 
   function applyCellarData(data) {
     cellarRooms = normalizeCellarRooms(data.rooms);
     cellarUpdatedAt = data.updatedAt || null;
-    hasUnsavedCellarChanges = false;
+    savedCellarShowAddresses = data.showAddresses !== false;
+    cellarShowAddresses = savedCellarShowAddresses;
+    cellarHasShowAddressesField = Boolean(data.hasShowAddressesField);
+    hasCellarRoomChanges = false;
     renderCellarRooms();
-    cellarSaveButton.disabled = true;
-    cellarChangeState.textContent = "Ingen ikke-gemte ændringer";
-    cellarSaveHelp.textContent = cellarUpdatedAt
-      ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(cellarUpdatedAt))}. Lokalenumre og m²-størrelser er faste.`
-      : "Alle 11 lokaler og deres m²-størrelser er faste. En tom adresse betyder ledigt; en udfyldt adresse betyder udlejet.";
-    updateTabDirtyIndicators();
+    renderCellarVisibilityToggle();
+    syncCellarDirtyState();
   }
 
   function applyPriceData(data) {
@@ -1766,6 +1834,20 @@
     markCellarDirty();
   }
 
+  if (cellarAddressToggle) {
+    cellarAddressToggle.addEventListener("click", () => {
+      cellarShowAddresses = !cellarShowAddresses;
+      renderCellarVisibilityToggle();
+      syncCellarDirtyState();
+      setStatus(
+        cellarStatus,
+        cellarShowAddresses !== savedCellarShowAddresses
+          ? `Offentlig adressevisning for kælderrum: ${cellarShowAddresses ? "Adresser vises" : "Adresser skjules"}. Husk at klikke på Gem kælderrum.`
+          : "Adressevisning svarer til den gemte indstilling."
+      );
+    });
+  }
+
   cellarRowsBody.addEventListener("change", (event) => {
     const field = event.target.closest('select[data-cellar-field="tenantAddress"][data-room-id]');
     if (field) updateCellarFieldValue(field);
@@ -1782,6 +1864,9 @@
         updatedAt: new Date().toISOString(),
         rooms: normalizeCellarRooms(cellarRooms)
       };
+      if (cellarHasShowAddressesField || cellarShowAddresses !== savedCellarShowAddresses || cellarShowAddresses === false) {
+        nextData.showAddresses = cellarShowAddresses;
+      }
       await dispatchCellarWorkflow(sessionToken, nextData);
       const savedData = await fetchSavedCellarData(nextData.updatedAt);
       applyCellarData(savedData);
@@ -2030,6 +2115,20 @@
     } finally { priceRefreshButton.disabled = false; }
   });
 
+  if (parkingAddressToggle) {
+    parkingAddressToggle.addEventListener("click", () => {
+      parkingShowAddresses = !parkingShowAddresses;
+      renderParkingVisibilityToggle();
+      syncParkingDirtyState();
+      setStatus(
+        mainStatus,
+        parkingShowAddresses !== savedParkingShowAddresses
+          ? `Offentlig adressevisning for parkering: ${parkingShowAddresses ? "Adresser vises" : "Adresser skjules"}. Husk at klikke på Gem ændringer.`
+          : "Adressevisning svarer til den gemte indstilling."
+      );
+    });
+  }
+
   saveButton.addEventListener("click", async () => {
     if (!sessionToken || !hasUnsavedChanges) return;
     saveButton.disabled = true;
@@ -2041,6 +2140,9 @@
         updatedAt: new Date().toISOString(),
         rows: normalizeRows(rows)
       };
+      if (parkingHasShowAddressesField || parkingShowAddresses !== savedParkingShowAddresses || parkingShowAddresses === false) {
+        nextData.showAddresses = parkingShowAddresses;
+      }
       await dispatchWorkflow(sessionToken, nextData);
       const savedData = await fetchSavedData(nextData.updatedAt);
       applyData(savedData);
@@ -2440,12 +2542,20 @@
     sessionToken = "";
     rows = [];
     updatedAt = null;
+    parkingShowAddresses = true;
+    savedParkingShowAddresses = true;
+    parkingHasShowAddressesField = false;
+    hasParkingRowChanges = false;
     hasUnsavedChanges = false;
     priceRows = [];
     priceUpdatedAt = null;
     hasUnsavedPriceChanges = false;
     cellarRooms = [];
     cellarUpdatedAt = null;
+    cellarShowAddresses = true;
+    savedCellarShowAddresses = true;
+    cellarHasShowAddressesField = false;
+    hasCellarRoomChanges = false;
     hasUnsavedCellarChanges = false;
     cellarWaitlistRows = normalizeCellarWaitlistRows([]);
     cellarWaitlistUpdatedAt = null;
@@ -2469,6 +2579,8 @@
     if (cellarWaitlistSaveButton) cellarWaitlistSaveButton.disabled = true;
     if (depotSaveButton) depotSaveButton.disabled = true;
     if (chatbotSaveButton) chatbotSaveButton.disabled = true;
+    renderParkingVisibilityToggle();
+    renderCellarVisibilityToggle();
     renderChatbotRadios();
     updateChatbotDirtyState();
     if (chatbotStatus) setStatus(chatbotStatus, "");
@@ -2476,7 +2588,7 @@
     renderPriceRows();
     setStatus(priceStatus, "");
     renderCellarRooms();
-    cellarChangeState.textContent = "Ingen ikke-gemte ændringer";
+    syncCellarDirtyState();
     setStatus(cellarStatus, "");
     clearCellarWaitlistEditor();
     renderCellarWaitlistRows();
@@ -2490,6 +2602,7 @@
     setStatus(mainStatus, "");
     clearEditor();
     renderRows();
+    syncParkingDirtyState();
     updateTabDirtyIndicators();
     setActiveTab("parking", { updateHash: false });
   }

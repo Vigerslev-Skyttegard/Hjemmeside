@@ -15,7 +15,7 @@
     <title>Bestyrelsen | Administration</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/assets/css/main.css" />
-    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261220-nemaffald-3" />
+    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261225-visibility-1" />
   </head>
 
   <body class="is-preload">
@@ -556,6 +556,27 @@
                 </div>
                 <button id="cellar-refresh" type="button" class="button">Genindlæs kælderrum</button>
               </header>
+              <div class="admin-visibility-bar">
+                <div>
+                  <strong id="cellar-address-visibility-title">Vis adresser på kælderrumssiden</strong>
+                  <p id="cellar-address-visibility-help" class="admin-muted">
+                    Styrer om adresser vises offentligt på siden Kælderrum til leje (både i oversigten og på ventelisten). Gemmes med Gem kælderrum.
+                  </p>
+                </div>
+                <button
+                  id="cellar-address-toggle"
+                  type="button"
+                  class="admin-visibility-toggle"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="cellar-address-visibility-title"
+                >
+                  <span class="admin-visibility-switch" aria-hidden="true">
+                    <span class="admin-visibility-thumb"></span>
+                  </span>
+                  <span class="admin-visibility-state">Adresser vises</span>
+                </button>
+              </div>
               <p id="admin-cellar-rate-summary" class="admin-cellar-rate-note"></p>
               <div class="admin-table-wrap">
                 <table class="admin-table admin-cellar-table">
@@ -644,6 +665,28 @@
               aria-labelledby="tab-btn-parking"
               data-tab-panel="parking"
             >
+              <div class="admin-visibility-bar">
+                <div>
+                  <strong id="parking-address-visibility-title">Vis adresser på parkeringssiden</strong>
+                  <p id="parking-address-visibility-help" class="admin-muted">
+                    Styrer om lejlighedsadresser vises offentligt i tabellen på parkeringssiden. Gemmes med Gem ændringer.
+                  </p>
+                </div>
+                <button
+                  id="parking-address-toggle"
+                  type="button"
+                  class="admin-visibility-toggle"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="parking-address-visibility-title"
+                >
+                  <span class="admin-visibility-switch" aria-hidden="true">
+                    <span class="admin-visibility-thumb"></span>
+                  </span>
+                  <span class="admin-visibility-state">Adresser vises</span>
+                </button>
+              </div>
+
               <div class="admin-grid">
                 <section class="admin-editor-card" aria-labelledby="row-editor-title">
                   <h2 id="row-editor-title">Venteliste og parkeringsregistrering</h2>
@@ -800,6 +843,6 @@
     </div>
 
     <script src="/assets/js/cellar-pricing.js?v=20261216-pct-1"></script>
-    <script src="/assets/js/bestyrelsen.js?v=20261220-nemaffald-2"></script>
+    <script src="/assets/js/bestyrelsen.js?v=20261225-visibility-1"></script>
   </body>
 </html>

@@ -415,6 +415,120 @@
   border-top: 0;
 }
 
+.admin-visibility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25em;
+  margin-bottom: 1.25em;
+  padding: 1em 1.25em;
+  border: 1px solid rgba(210, 215, 217, 0.85);
+  border-radius: 0.375em;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035);
+}
+
+.admin-visibility-bar strong {
+  display: block;
+  margin-bottom: 0.2em;
+  color: #3d4449;
+}
+
+.admin-visibility-bar p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.admin-visibility-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0.5em 0.95em;
+  border: 1px solid rgba(160, 160, 160, 0.55);
+  border-radius: 0.35em;
+  box-shadow: none;
+  background: #fff;
+  color: #3d4449 !important;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.25;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.admin-visibility-toggle:hover {
+  background: #f8fafc;
+  border-color: rgba(61, 68, 73, 0.55);
+}
+
+.admin-visibility-toggle[aria-checked="true"] {
+  border-color: #237a46;
+  background: #f0fdf4;
+  color: #17633a !important;
+}
+
+.admin-visibility-toggle[aria-checked="false"] {
+  border-color: rgba(148, 163, 184, 0.75);
+  background: #f8fafc;
+  color: #475569 !important;
+}
+
+.admin-visibility-toggle:focus-visible {
+  outline: 2px solid #3d4449;
+  outline-offset: 2px;
+}
+
+.admin-visibility-switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 2.5em;
+  height: 1.38em;
+  border-radius: 999px;
+  background: #94a3b8;
+  transition: background-color 0.16s ease;
+}
+
+.admin-visibility-toggle[aria-checked="true"] .admin-visibility-switch {
+  background: #237a46;
+}
+
+.admin-visibility-thumb {
+  position: absolute;
+  top: 0.19em;
+  left: 0.19em;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease;
+}
+
+.admin-visibility-toggle[aria-checked="true"] .admin-visibility-thumb {
+  transform: translateX(1.12em);
+}
+
+@media screen and (max-width: 736px) {
+  .admin-visibility-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1em 1.1em;
+  }
+
+  .admin-visibility-toggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 .admin-price-heading {
   display: flex;
   align-items: flex-start;

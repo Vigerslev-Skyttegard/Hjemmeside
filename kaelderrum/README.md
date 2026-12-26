@@ -50,7 +50,7 @@ Scriptet `assets/js/kaelderrum-live.js` henter live-data fra `Vigerslev-Skyttega
 
 ## Administration og opdatering
 
-Bestyrelsen opdaterer både ventelisten og de 11 lejede kælderrum direkte under fanen **Kælderrum** på `/bestyrelsen/`. Ændringer gemmes i `Vigerslev-Skyttegard/bestyrelsen` via workflows (`update-cellar-waitlist.yml` og `update-cellar-rooms.yml`) og slår igennem her på siden med det samme.
+Bestyrelsen opdaterer både ventelisten og de 11 lejede kælderrum (inkl. om adresser må vises offentligt på siden via `showAddresses`) direkte under fanen **Kælderrum** på `/bestyrelsen/`. Ændringer gemmes i `Vigerslev-Skyttegard/bestyrelsen` via workflows (`update-cellar-waitlist.yml` og `update-cellar-rooms.yml`) og slår igennem her på siden med det samme.
 
 *(Den særskilte midlertidige registrering af de 69 almindelige/ikke-betalte depotrum findes på `/kaelderrumsliste/`.)*
 

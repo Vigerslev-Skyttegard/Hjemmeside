@@ -168,29 +168,57 @@
   function renderTable(data) {
     validateData(data);
 
+    const showAddresses = data.showAddresses !== false;
+    const activeRows = data.rows.filter((item) => !isEmpty(item.car) || !isEmpty(item.motorcycle));
+    const statusCards = renderParkingStatus(data.rows);
+
+    if (activeRows.length === 0) {
+      const emptyNote = document.createElement("p");
+      emptyNote.className = "parking-empty-state";
+      emptyNote.textContent = "Der er i øjeblikket ingen boliger registreret med parkeringsplads eller opskrivning på ventelisten.";
+      tableWrap.replaceChildren(statusCards, emptyNote);
+      tableWrap.setAttribute("aria-busy", "false");
+      updatedLabel.textContent = formatUpdatedAt(data.updatedAt);
+      return;
+    }
+
+    const visibleColumns = showAddresses
+      ? COLUMNS
+      : COLUMNS.filter((column) => column.key !== "address");
+
     const table = document.createElement("table");
-    table.className = "parking-table";
+    table.className = showAddresses ? "parking-table" : "parking-table parking-table--no-addresses";
     table.setAttribute("aria-label", "Venteliste til parkering");
 
     const thead = document.createElement("thead");
     const headingRow = document.createElement("tr");
-    COLUMNS.forEach((column) => headingRow.appendChild(createCell("th", column.label)));
+    visibleColumns.forEach((column) => headingRow.appendChild(createCell("th", column.label)));
     thead.append(headingRow);
 
     const tbody = document.createElement("tbody");
-    data.rows.forEach((item) => {
+    activeRows.forEach((item) => {
       const row = document.createElement("tr");
-      COLUMNS.forEach((column) => {
+      visibleColumns.forEach((column) => {
         const value = String(item[column.key] ?? "").trim();
-        const cell = createCell("td", isEmpty(value) ? "" : value, classifyValue(value));
-        if (column.key !== "address" && !value) cell.classList.add("parking-empty-cell");
+        const empty = isEmpty(value);
+        const className = column.key === "address" ? "parking-cell-address" : classifyValue(value);
+        const cell = createCell("td", empty ? "" : value, className);
+        if (column.key !== "address" && empty) cell.classList.add("parking-empty-cell");
         row.append(cell);
       });
       tbody.append(row);
     });
 
     table.append(thead, tbody);
-    tableWrap.replaceChildren(renderParkingStatus(data.rows), table);
+    const children = [statusCards];
+    if (!showAddresses) {
+      const privacyNote = document.createElement("p");
+      privacyNote.className = "parking-privacy-note";
+      privacyNote.textContent = "Adresser er skjult i den offentlige oversigt.";
+      children.push(privacyNote);
+    }
+    children.push(table);
+    tableWrap.replaceChildren(...children);
     tableWrap.setAttribute("aria-busy", "false");
     updatedLabel.textContent = formatUpdatedAt(data.updatedAt);
   }

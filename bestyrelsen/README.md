@@ -25,6 +25,7 @@ Brugergrænsefladen er opdelt i seks faner (`role="tablist"`):
 ### 1. Parkering (`#tab-panel-parking`)
 - Viser alle foreningens **69 faste lejlighedsadresser** (Vigerslevvej 144–148 og Skyttegårdvej 1–11).
 - Gør det muligt at tilmelde en bolig på venteliste for **Bil** eller **MC/scooter** (sætter automatisk dags dato), eller erstatte ventelistedatoen med køretøjets registreringsnummer/nummerplade ved tildeling af plads.
+- Indeholder en separat knap (**Vis adresser på parkeringssiden**, `showAddresses`) til at slå offentlig visning af lejlighedsadresser til eller fra på `/parkering/`.
 - **Datakilde:** `Vigerslev-Skyttegard/bestyrelsen/parkering/data.json`
 - **Workflow ved gemning:** `update-data.yml` (`Update parking data ...`)
 
@@ -39,7 +40,7 @@ Består af to sammenhængende moduler på samme fane:
 - **Venteliste til kælderrum:** Tilmelding af boliger efter dato og efterfølgende tildeling af lokale nummer (fx `Kælderrum 33`).
   - **Datakilde:** `Vigerslev-Skyttegard/bestyrelsen/kaelderrum/venteliste.json`
   - **Workflow ved gemning:** `update-cellar-waitlist.yml` (`Update cellar waitlist ...`)
-- **Kælderrum - administration (11 betalte rum):** Faste lokaler (`1, 2, 3, 12, 33, 45, 55, 68, 69, 78, 80`) og faste m²-arealer. Bestyrelsen vælger lejeradresse (en af de 69 lejligheder eller `Ekstern`), hvorefter månedlig leje beregnes automatisk ud fra `price-008` inkl. evt. indeksregulering.
+- **Kælderrum - administration (11 betalte rum):** Faste lokaler (`1, 2, 3, 12, 33, 45, 55, 68, 69, 78, 80`) og faste m²-arealer. Bestyrelsen vælger lejeradresse (en af de 69 lejligheder eller `Ekstern`), hvorefter månedlig leje beregnes automatisk ud fra `price-008` inkl. evt. indeksregulering. Indeholder en separat knap (**Vis adresser på kælderrumssiden**, `showAddresses`) til at slå offentlig visning af adresser til eller fra i både kælderrumsoversigten og ventelisten på `/kaelderrum/`.
   - **Datakilde:** `Vigerslev-Skyttegard/bestyrelsen/kaelderrum/data.json`
   - **Workflow ved gemning:** `update-cellar-rooms.yml` (`Update cellar rooms ...`)
 

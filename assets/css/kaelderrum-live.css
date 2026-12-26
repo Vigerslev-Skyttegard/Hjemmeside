@@ -42,8 +42,8 @@
   vertical-align: middle;
 }
 
-.kaelderrum-live-table td:nth-child(3),
-.kaelderrum-live-table td:nth-child(4) {
+.kaelderrum-live-area,
+.kaelderrum-live-rent {
   white-space: nowrap;
 }
 
@@ -249,8 +249,21 @@
   background: rgba(160, 160, 160, 0.12);
 }
 
-.kaelderrum-waitlist-table td:first-child {
+.kaelderrum-waitlist-table td.kaelderrum-waitlist-cell-address {
   min-width: 17rem;
+}
+
+.kaelderrum-waitlist-table td.kaelderrum-waitlist-cell-position {
+  width: 5.5rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.kaelderrum-waitlist-privacy-note {
+  margin: 0 0 0.85em;
+  color: #64748b;
+  font-size: 0.88em;
 }
 
 .kaelderrum-waitlist-table td.kaelderrum-waitlist-cell-assigned {
@@ -304,7 +317,7 @@
     padding: 0.55rem 0.45rem;
   }
 
-  .kaelderrum-waitlist-table td:first-child {
+  .kaelderrum-waitlist-table td.kaelderrum-waitlist-cell-address {
     min-width: 0;
     overflow-wrap: break-word;
   }

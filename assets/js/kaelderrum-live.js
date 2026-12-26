@@ -14,6 +14,9 @@
   const status = document.getElementById("kaelderrum-live-status");
   const rateSummary = document.getElementById("kaelderrum-rate-summary");
   if (!body || !status) return;
+  const table = body.closest("table");
+  const theadRow = table ? table.querySelector("thead tr") : null;
+  const introParagraph = body.closest(".kaelderrum-live-section")?.querySelector("header p") || null;
 
   const pricing = window.EfoCellarPricing;
   const EXPECTED_ROOMS = [[1, 3], [2, 8], [3, 20], [12, 14], [33, 4], [45, 25], [55, 13], [68, 13], [69, 25], [78, 27], [80, 11]];
@@ -21,6 +24,7 @@
   let loadedRooms = [];
   let loadedPriceRow = null;
   let renderedYear = null;
+  let showAddresses = true;
 
   async function fetchJson(path) {
     const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -94,6 +98,20 @@
     return pricing ? pricing.getCurrentCopenhagenYear() : new Date().getFullYear();
   }
 
+  function syncTableHeaders() {
+    if (!theadRow) return;
+    const headers = showAddresses
+      ? ["Lokale nr.", "Lejeradresse", "Størrelse", "Leje pr. måned", "Status"]
+      : ["Lokale nr.", "Størrelse", "Leje pr. måned", "Status"];
+    const fragment = document.createDocumentFragment();
+    headers.forEach((label) => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      fragment.appendChild(th);
+    });
+    theadRow.replaceChildren(fragment);
+  }
+
   function renderCurrentYear() {
     if (!loadedRooms.length || !loadedPriceRow) return;
     const currentYear = getActiveYear();
@@ -101,25 +119,31 @@
     const ratePerM2 = pricing ? pricing.calculateIndexedAmount(loadedPriceRow, currentYear) : loadedPriceRow.amount;
     const rule = pricing ? pricing.getIndexationRule(loadedPriceRow) : { baseYear: 2026, annualIncreasePercent: 2, isIndexed: false, baseAmount: loadedPriceRow.amount };
 
+    syncTableHeaders();
+    if (introParagraph) {
+      introParagraph.textContent = showAddresses
+        ? "Her kan du se de 11 kælderrum, deres størrelse, lejeradresse og aktuelle månedlige leje. Lejen beregnes automatisk ud fra kvadratmeterprisen og den årlige procentregulering i prisbladet."
+        : "Her kan du se de 11 kælderrum, deres størrelse, aktuelle månedlige leje og status. Lejen beregnes automatisk ud fra kvadratmeterprisen og den årlige procentregulering i prisbladet.";
+    }
+
     const fragment = document.createDocumentFragment();
-    const labels = ["Lokale nr.", "Lejeradresse", "Størrelse", "Leje pr. måned"];
     loadedRooms.forEach((room) => {
       const rented = room.tenantAddress.trim().length > 0;
       const tr = document.createElement("tr");
       const monthlyRent = pricing
         ? pricing.calculateRoomMonthlyRent(room.areaM2, loadedPriceRow, currentYear)
         : Math.round((room.areaM2 * ratePerM2 + Number.EPSILON) * 100) / 100;
-      const values = [
-        String(room.roomNumber),
-        room.tenantAddress.trim() || "-",
-        `${new Intl.NumberFormat("da-DK", { maximumFractionDigits: 2 }).format(room.areaM2)} m²`,
-        formatMoney(monthlyRent)
+      const columns = [
+        { label: "Lokale nr.", value: String(room.roomNumber), className: "" },
+        ...(showAddresses ? [{ label: "Lejeradresse", value: room.tenantAddress.trim() || "-", className: "" }] : []),
+        { label: "Størrelse", value: `${new Intl.NumberFormat("da-DK", { maximumFractionDigits: 2 }).format(room.areaM2)} m²`, className: "kaelderrum-live-area" },
+        { label: "Leje pr. måned", value: formatMoney(monthlyRent), className: "kaelderrum-live-rent" }
       ];
-      values.forEach((value, index) => {
+      columns.forEach(({ label, value, className }) => {
         const td = document.createElement("td");
         td.textContent = value;
-        td.setAttribute("data-label", labels[index]);
-        if (index === 3) td.className = "kaelderrum-live-rent";
+        td.setAttribute("data-label", label);
+        if (className) td.className = className;
         tr.appendChild(td);
       });
       const statusCell = document.createElement("td");
@@ -144,20 +168,22 @@
     const regSuffix = rule.isIndexed
       ? ` Prisen reguleres automatisk med +${pricing.formatDanishNumber(rule.annualIncreasePercent)} % hvert år pr. 1. januar.`
       : "";
-    status.textContent = `Oversigten viser ${loadedRooms.length} kælderrum (gældende takst for ${currentYear}: ${formatMoney(ratePerM2)} pr. m² pr. måned). ${count} er udlejet og ${loadedRooms.length - count} er ledige.${regSuffix}`;
+    const privacySuffix = showAddresses ? "" : " Lejeradresser er skjult i den offentlige oversigt.";
+    status.textContent = `Oversigten viser ${loadedRooms.length} kælderrum (gældende takst for ${currentYear}: ${formatMoney(ratePerM2)} pr. m² pr. måned). ${count} er udlejet og ${loadedRooms.length - count} er ledige.${regSuffix}${privacySuffix}`;
   }
 
   async function init() {
     try {
       status.textContent = "Henter kælderrum og gældende m²-pris …";
       const [roomsData, priceData] = await Promise.all([fetchJson(ROOMS_PATH), fetchJson(PRICES_PATH)]);
+      showAddresses = roomsData?.showAddresses !== false;
       loadedRooms = validateRooms(roomsData);
       loadedPriceRow = validatePriceRow(priceData);
       renderCurrentYear();
     } catch (error) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 5;
+      td.colSpan = showAddresses ? 5 : 4;
       td.textContent = "Kælderrumsoversigten kan ikke indlæses lige nu. Prøv igen senere.";
       tr.appendChild(td);
       body.replaceChildren(tr);

@@ -146,8 +146,28 @@
   background: rgba(160, 160, 160, 0.12);
 }
 
-.parking-table td:first-child {
+.parking-table td.parking-cell-address {
   min-width: 17rem;
+}
+
+.parking-table--no-addresses {
+  min-width: 24rem;
+}
+
+.parking-empty-state {
+  margin: 0;
+  padding: 1em 1.25em;
+  border: 1px solid rgba(210, 215, 217, 0.85);
+  border-radius: 0.375em;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.95em;
+}
+
+.parking-privacy-note {
+  margin: 0 0 0.85em;
+  color: #64748b;
+  font-size: 0.88em;
 }
 
 .parking-table td.parking-cell-registration {
@@ -258,7 +278,7 @@
     padding: 0.55rem 0.45rem;
   }
 
-  .parking-table td:first-child {
+  .parking-table td.parking-cell-address {
     min-width: 0;
     overflow-wrap: break-word;
   }
