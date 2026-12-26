@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-25T13:38:22.088Z",
-  "generated": 34,
-  "approved": 19,
-  "rejected": 15,
-  "total_unique_attempted": 1023,
+  "tested_at": "2026-12-26T12:54:37.304Z",
+  "generated": 9,
+  "approved": 5,
+  "rejected": 4,
+  "total_unique_attempted": 1032,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -1028,119 +1028,48 @@
     "Hvem betaler selvrisikoen, hvis jeg er skyld i en vandskade, der dækkes af bygningsforsikringen?",
     "Er det tilladt at opbevare gamle møbler i storskraldsrummet?",
     "Skal kælderdøre altid være låste?",
-    "Hvad gør jeg, hvis jeg har brug for at anmelde en forsikringsskade?"
+    "Hvad gør jeg, hvis jeg har brug for at anmelde en forsikringsskade?",
+    "Er det mit eget ansvar at vedligeholde rørene inde i min lejlighed?",
+    "Hvor mange dage må jeg udleje min lejlighed via Airbnb om året?",
+    "Skal jeg varsle bestyrelsen, hvis jeg udlejer min lejlighed?",
+    "Hvorfor må kælderdørene ikke stå ulåste?",
+    "Kan jeg stille en fuldmagt til min nabo, hvis jeg ikke kan deltage i generalforsamlingen?",
+    "Hvor skal jeg aflevere farligt affald som batterier og maling?",
+    "Er det muligt at leje et ekstra kælderrum i foreningen?",
+    "Må jeg bruge min lejlighed til at drive erhverv?",
+    "Skal jeg informere bestyrelsen, hvis jeg fremlejer et enkelt værelse?"
   ],
   "approved_questions": [
-    "Hvem skal jeg kontakte, hvis der opstår en akut vandskade i min lejlighed uden for normal kontortid?",
-    "Hvilke regler gælder der, hvis jeg vil udleje min lejlighed via Airbnb?",
-    "Er det tilladt for mig at fremleje et enkelt værelse i min lejlighed, hvis jeg selv bor der?",
-    "Hvad gør jeg, hvis en fremmed bil parkerer på min faste parkeringsplads?",
-    "Er det foreningens eller mit eget ansvar at vedligeholde rørene inde i min lejlighed?",
-    "Må jeg stille min barnevogn i trappeopgangen, hvis den ikke står i vejen for nogen?",
-    "Hvem skal jeg henvende mig til for at få udleveret en ekstra nøglebrik?",
-    "Hvor lang tid skal jeg varsle mine naboer, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?",
-    "Hvad siger husordenen om nattero og brug af musikanlæg med høj bas?",
-    "Kan jeg leje et ekstra kælderrum, og hvordan bliver jeg skrevet op?",
-    "Hvor skal jeg placere mit storskrald, og hvilke regler gælder for sortering?",
-    "Hvad gør jeg, hvis min nøglebrik er blevet væk?",
-    "Hvem har ansvaret for vedligeholdelse af vinduerne udvendigt?",
-    "Er det tilladt at fodre fugle eller katte på foreningens område?",
-    "Hvis der er en utæt faldstamme, er det så foreningen eller mig selv, der skal sørge for udbedring?",
-    "Hvad er proceduren, hvis jeg som ejer bliver ekskluderet af foreningen?",
-    "Hvem administrerer foreningens parkeringspladser?",
-    "Må jeg køre på knallert eller cykel inde på gangstierne i gården?",
-    "Skal kælderdøre altid være låste?"
+    "Er det mit eget ansvar at vedligeholde rørene inde i min lejlighed?",
+    "Hvor mange dage må jeg udleje min lejlighed via Airbnb om året?",
+    "Hvorfor må kælderdørene ikke stå ulåste?",
+    "Hvor skal jeg aflevere farligt affald som batterier og maling?",
+    "Er det muligt at leje et ekstra kælderrum i foreningen?"
   ],
   "rejected_questions": [
     {
-      "question": "Skal jeg indhente tilladelse fra bestyrelsen, hvis jeg vil have navneskilt på dørtelefonen?",
+      "question": "Skal jeg varsle bestyrelsen, hvis jeg udlejer min lejlighed?",
       "reason": "wrong_or_missing_source",
       "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     },
     {
-      "question": "Hvem står for rengøring af trappeopgangene, og hvad gør jeg, hvis det ikke bliver gjort ordentligt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Affald og udenomsarealer - rengøring (Hebsoe)",
-      "actual": "Husorden - punkt 4"
-    },
-    {
-      "question": "Hvordan får min nye lejer adgang til at stå på postkassen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
-      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
-    },
-    {
-      "question": "Kan jeg give min nabo fuldmagt til at stemme for mig på generalforsamlingen?",
+      "question": "Kan jeg stille en fuldmagt til min nabo, hvis jeg ikke kan deltage i generalforsamlingen?",
       "reason": "wrong_or_missing_source",
       "expected": "Parkering - uretmæssig parkering",
       "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
     },
     {
-      "question": "Hvilke konsekvenser har det, hvis jeg ikke overholder reglerne for udlejning af min lejlighed?",
+      "question": "Må jeg bruge min lejlighed til at drive erhverv?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 14. Bestyrelsen",
+      "expected": "Vedtægter - § 33. Anvendelse og salg",
       "actual": "Udlejning - Airbnb, korttidsudlejning og forbud"
     },
     {
-      "question": "Er det tilladt at ryge i vaskekælderen eller på trappeopgangen?",
+      "question": "Skal jeg informere bestyrelsen, hvis jeg fremlejer et enkelt værelse?",
       "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 13",
-      "actual": "Husorden - punkt 4"
-    },
-    {
-      "question": "Hvor ofte skal jeg lufte ud i min lejlighed for at undgå fugt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 8",
-      "actual": "Vedligeholdelse - procedure for lukning af vand og akutte rørskader"
-    },
-    {
-      "question": "Må jeg bruge mit kælderrum til at drive erhverv?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 33. Anvendelse og salg",
-      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
-    },
-    {
-      "question": "Skal jeg selv male vinduerne indvendigt, når foreningen maler dem udvendigt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Hvad er fristen for at indsende forslag til den ordinære generalforsamling?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Parkering - uretmæssig parkering",
-      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
-    },
-    {
-      "question": "Må jeg bruge fællesarealerne i haven til grill?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Forside - Om Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
-      "actual": "Husorden - punkt 4"
-    },
-    {
-      "question": "Hvordan får jeg fat i en papirudskrift af meddelelser fra bestyrelsen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
+      "expected": "Udlejning - betingelser, fremleje af værelser og ejers ansvar",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvem betaler selvrisikoen, hvis jeg er skyld i en vandskade, der dækkes af bygningsforsikringen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
-      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
-    },
-    {
-      "question": "Er det tilladt at opbevare gamle møbler i storskraldsrummet?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 1",
-      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
-    },
-    {
-      "question": "Hvad gør jeg, hvis jeg har brug for at anmelde en forsikringsskade?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Bestyrelse & Administration (DEAS)",
-      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
     }
   ]
 }

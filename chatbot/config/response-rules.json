@@ -2044,6 +2044,51 @@
       "answer_word_count": 9,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-25T13:38:22.088Z"
+    },
+    {
+      "question": "Er det mit eget ansvar at vedligeholde rørene inde i min lejlighed?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-26T12:54:37.304Z"
+    },
+    {
+      "question": "Hvor mange dage må jeg udleje min lejlighed via Airbnb om året?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-26T12:54:37.304Z"
+    },
+    {
+      "question": "Hvorfor må kælderdørene ikke stå ulåste?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-26T12:54:37.304Z"
+    },
+    {
+      "question": "Hvor skal jeg aflevere farligt affald som batterier og maling?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-26T12:54:37.304Z"
+    },
+    {
+      "question": "Er det muligt at leje et ekstra kælderrum i foreningen?",
+      "document_id": "122f6b1f9d27f4dd",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 54,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-26T12:54:37.304Z"
     }
   ]
 }
