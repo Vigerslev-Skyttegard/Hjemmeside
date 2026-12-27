@@ -2089,6 +2089,114 @@
       "answer_word_count": 54,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-26T12:54:37.304Z"
+    },
+    {
+      "question": "Er det foreningen eller mig selv, der skal betale for reparation af min vandhane?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvad skal jeg gøre, når jeg udlejer min lejlighed for at få styr på postkassen?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvem skal jeg give besked til, når jeg udlejer min bolig?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Er støj fra naboens anlæg tilladt ifølge husordenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis min nøglebrik er gået i stykker?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvordan får jeg fat i en ny nøglebrik?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvem leverer fjernvarme til vores ejendom?",
+      "document_id": "11140113926d8b4e",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 59,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvor kan jeg se referater fra tidligere generalforsamlinger?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte ved spørgsmål til vaskeriet?",
+      "document_id": "11140113926d8b4e",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 59,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Må jeg fremleje et værelse i min lejlighed?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Kan man få en ekstra nøglebrik?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvad betyder det, at foreningen har en generalklausul?",
+      "document_id": "c53cb1c24974f887",
+      "source_file": "Vedtægter.docx",
+      "source_url": "/Vedtægter.docx",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-27T13:05:17.157Z"
     }
   ]
 }
