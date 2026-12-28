@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-27T13:05:17.157Z",
-  "generated": 24,
-  "approved": 12,
-  "rejected": 12,
+  "tested_at": "2026-12-28T16:27:41.659Z",
+  "generated": 0,
+  "approved": 0,
+  "rejected": 0,
   "total_unique_attempted": 1056,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -1063,92 +1063,6 @@
     "Kan man få en ekstra nøglebrik?",
     "Hvad betyder det, at foreningen har en generalklausul?"
   ],
-  "approved_questions": [
-    "Er det foreningen eller mig selv, der skal betale for reparation af min vandhane?",
-    "Hvad skal jeg gøre, når jeg udlejer min lejlighed for at få styr på postkassen?",
-    "Hvem skal jeg give besked til, når jeg udlejer min bolig?",
-    "Er støj fra naboens anlæg tilladt ifølge husordenen?",
-    "Hvad gør jeg, hvis min nøglebrik er gået i stykker?",
-    "Hvordan får jeg fat i en ny nøglebrik?",
-    "Hvem leverer fjernvarme til vores ejendom?",
-    "Hvor kan jeg se referater fra tidligere generalforsamlinger?",
-    "Hvem skal jeg kontakte ved spørgsmål til vaskeriet?",
-    "Må jeg fremleje et værelse i min lejlighed?",
-    "Kan man få en ekstra nøglebrik?",
-    "Hvad betyder det, at foreningen har en generalklausul?"
-  ],
-  "rejected_questions": [
-    {
-      "question": "Hvor anmelder jeg en vandskade i badeværelset?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Bestyrelse & Administration (DEAS)",
-      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
-    },
-    {
-      "question": "Hvordan får jeg fat i en VVS-installatør, hvis mit toilet løber?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 11",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Hvor mange dage må jeg maksimalt udleje via Airbnb om året?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 14. Bestyrelsen",
-      "actual": "Udlejning - Airbnb, korttidsudlejning og forbud"
-    },
-    {
-      "question": "Må jeg lufte min hund på foreningens fællesarealer?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 9",
-      "actual": "Husorden - punkt 6"
-    },
-    {
-      "question": "Hvor ofte skal jeg lufte ud for at undgå fugt i lejligheden?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 8",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Hvem ejer cykelkælderen, og hvem har ansvaret for den?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - udvendig og fælles vedligeholdelse (foreningen)",
-      "actual": "Vedtægter - § 26. Ejerforeningens vedligeholdelsespligt"
-    },
-    {
-      "question": "Hvem skal jeg kontakte, hvis der ikke er blevet gjort rent i opgangen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Affald og udenomsarealer - rengøring (Hebsoe)",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Kan bestyrelsen ekskludere en ejer ved grov misligholdelse?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 23. Eksklusion",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvad skal jeg gøre, hvis min nabo larmer med høj bas om aftenen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 7",
-      "actual": null
-    },
-    {
-      "question": "Er der nogle regler for, hvornår jeg skal male mine vinduer indvendigt?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvor kan jeg læse ejerforeningens vedtægter?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden og vedtægter | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
-      "actual": "Vedtægter - § 26. Ejerforeningens vedligeholdelsespligt"
-    },
-    {
-      "question": "Skal jeg selv betale for en skade, hvis den er selvforskyldt og dækkes af bygningsforsikringen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
-      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
-    }
-  ]
+  "approved_questions": [],
+  "rejected_questions": []
 }
