@@ -2197,6 +2197,222 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-27T13:05:17.157Z"
+    },
+    {
+      "question": "Hvor mange lejligheder består ejerforeningen egentlig af?",
+      "document_id": "a899f47ad622072a",
+      "source_file": "index.html",
+      "source_url": "/",
+      "answer_word_count": 47,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvordan skriver jeg mig op på ventelisten til en parkeringsplads i gården?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvordan opkræves betalingen, hvis jeg får en parkeringsplads til min motorcykel?",
+      "document_id": "a7bb465f5558b915",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 25,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor store er de ekstra kælderrum, man kan leje, og hvordan tildeles de?",
+      "document_id": "122f6b1f9d27f4dd",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 54,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Jeg har boret et par huller i væggen i mit lejede kælderrum – skal jeg selv sætte det i stand igen?",
+      "document_id": "122f6b1f9d27f4dd",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 54,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Jeg har tabt min nøglebrik på vej hjem – hvordan får jeg den spærret hurtigst muligt?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvordan bestiller jeg et ekstra nøglekort til min kæreste, der er flyttet ind hos mig?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvad er telefonnummeret og mailadressen til DEAS, hvis jeg har spørgsmål til min opkrævning af fællesudgifter?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor logger jeg ind for at se mine personlige opkrævninger og ejendomsdokumenter hos DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvorfor kan jeg ikke bestille tømning af haveaffald her i januar?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 33,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor ligger skralderummene og storskraldsrummet helt præcist?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Får man et gebyr, hvis man stiller en affaldssæk ved siden af containerne i skralderummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor ofte kommer rengøringen og vasker vores trapper, og slår de også græsset i haven?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor kan jeg finde gamle referater og årsregnskaber fra tidligere generalforsamlinger?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvad sker der, hvis en ejer udlejer sin lejlighed via Airbnb i mere end de tilladte 30 dage?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor skal jeg sende udlejningsblanketten hen, når jeg vil have godkendt min nye lejer?",
+      "document_id": "22ef32007206df0f",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Koster det noget at få skiftet navneskiltet på postkassen, når man lejer sin lejlighed ud?",
+      "document_id": "22ef32007206df0f",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Der sprøjter vand ud af et rør under min vask lige nu! Hvad gør jeg, og hvem ringer jeg til?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvad skal der helt præcist stå på varslingssedlen i opgangen, når vi skal lukke for vandet ved VVS-arbejde?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Der er opstået en vandskade fra min egen utætte vandhane og slidte rørforgrening – dækker ejendommens bygningsforsikring det?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvordan anmelder jeg en skade, som skal dækkes af foreningens bygningsforsikring?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor stor en bod kan en ejer få af ejerforeningen ved grov pligtforsømmelse?",
+      "document_id": "56d465fda60c7afc",
+      "source_file": "Vedtægter.docx",
+      "source_url": "/Vedtægter.docx",
+      "answer_word_count": 55,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvis en ejer bliver ekskluderet af foreningen, hvor lang frist har man så til at sælge sin lejlighed?",
+      "document_id": "7c07c44bb365f7ae",
+      "source_file": "Vedtægter.docx",
+      "source_url": "/Vedtægter.docx",
+      "answer_word_count": 4,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvor langt varsel skal jeg give min underbo, hvis min håndværker skal have adgang til deres lejlighed i forbindelse med en ombygning?",
+      "document_id": "cd2bc3e48daacb1b",
+      "source_file": "Vedtægter.docx",
+      "source_url": "/Vedtægter.docx",
+      "answer_word_count": 48,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-29T14:56:01.258Z"
     }
   ]
 }
