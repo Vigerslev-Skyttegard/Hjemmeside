@@ -2413,6 +2413,150 @@
       "answer_word_count": 48,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-29T14:56:01.258Z"
+    },
+    {
+      "question": "Hvordan får jeg fat i en parkeringsplads, hvis der er venteliste?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis en fremmed bil holder på min reserverede parkeringsplads?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har mistet min elektroniske nøglebrik til opgangen?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvordan anmelder jeg en vandskade i min lejlighed, der skyldes en utæt faldstamme?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvem har ansvaret for at vedligeholde blandingsbatteriet i mit køkken?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Er det tilladt at leje min lejlighed ud via Airbnb, og hvor mange gange må jeg gøre det?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet i forbindelse med vvs-arbejde?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvor meget affald må jeg stille i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvordan får jeg navneskilt på min postkasse, når jeg udlejer min lejlighed?",
+      "document_id": "22ef32007206df0f",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Kan jeg leje et ekstra kælderrum, hvis jeg mangler plads?",
+      "document_id": "122f6b1f9d27f4dd",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 54,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis rengøringen i opgangen ikke er tilfredsstillende?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Er der nogen restriktioner på at spille høj musik sent om aftenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Må jeg fodre fugle i haven?",
+      "document_id": "339345fc42039ac6",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 17,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvad er fristen for at sende et forslag til en ordinær generalforsamling?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvem leverer vand og varme til vores ejendom?",
+      "document_id": "11140113926d8b4e",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 59,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvad sker der, hvis jeg lader mit affald stå uden for containeren?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-31T14:24:33.297Z"
     }
   ]
 }
