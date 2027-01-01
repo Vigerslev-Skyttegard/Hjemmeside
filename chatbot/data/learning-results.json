@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-31T14:24:33.297Z",
-  "generated": 31,
-  "approved": 16,
-  "rejected": 15,
-  "total_unique_attempted": 1136,
+  "tested_at": "2027-01-01T14:54:11.214Z",
+  "generated": 30,
+  "approved": 13,
+  "rejected": 17,
+  "total_unique_attempted": 1166,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -1141,116 +1141,155 @@
     "Er det tilladt at vaske trapperne selv, hvis jeg synes, de trænger?",
     "Hvem leverer vand og varme til vores ejendom?",
     "Skal jeg informere bestyrelsen, når jeg udlejer min lejlighed?",
-    "Hvad sker der, hvis jeg lader mit affald stå uden for containeren?"
+    "Hvad sker der, hvis jeg lader mit affald stå uden for containeren?",
+    "Hvem skal jeg kontakte, hvis der er en utæt vandledning inde i min lejlighed?",
+    "Må jeg lade min dørtelefon få et navneskilt, når jeg udlejer min lejlighed?",
+    "Er det tilladt at have en hund i lejligheden, hvis jeg har købt den i 2027?",
+    "Kan jeg få udleveret en papirudskrift af meddelelser fra bestyrelsen?",
+    "Hvad er reglerne for Airbnb og korttidsudlejning i foreningen?",
+    "Må man stille barnevogne i opgangen?",
+    "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet på grund af VVS-arbejde?",
+    "Er det tilladt at ryge i vaskekælderen eller andre fællesarealer?",
+    "Hvordan kommer jeg på venteliste til en parkeringsplads?",
+    "Hvem ejer og vedligeholder kælderrummene?",
+    "Hvor ofte skal man lufte ud i lejligheden for at undgå fugt?",
+    "Hvem skal jeg kontakte, hvis der er fejl ved rengøringen i opgangen?",
+    "Kan jeg stille et forslag til den næste ordinære generalforsamling?",
+    "Hvad gør jeg, hvis mit toilet løber konstant?",
+    "Hvor skal jeg aflevere småt elektronik eller maling?",
+    "Kan min lejer kontakte administrator eller bestyrelsen direkte?",
+    "Hvordan giver jeg fuldmagt til en anden person til generalforsamlingen?",
+    "Skal jeg male vinduerne indvendigt, når foreningen maler dem udvendigt?",
+    "Er der nogen begrænsning på, hvor mange der må bo i en toværelses lejlighed?",
+    "Hvem skal jeg kontakte vedrørende vaskeriet på Skyttegårdvej 9?",
+    "Skal jeg informere bestyrelsen, hvis jeg fremlejer et værelse?",
+    "Hvem betaler, hvis der opstår en skade på min væg grundet boring?",
+    "Er der regler for baslyd og støj fra stereoanlæg?",
+    "Kan foreningen opsige min lejer, hvis vedkommende støjer meget?",
+    "Hvor meget er selvrisikoen, hvis jeg selv er skyld i en skade?",
+    "Må jeg stille møbler i storskraldsrummet?",
+    "Er det tilladt at cykle på gangstierne i gården?",
+    "Hvor kan jeg læse referater fra tidligere generalforsamlinger?",
+    "Hvem vedligeholder låsekassen i døren til mit kælderrum?",
+    "Skal jeg give adgang til min lejlighed, hvis foreningen skal udføre reparationer?"
   ],
   "approved_questions": [
-    "Hvordan får jeg fat i en parkeringsplads, hvis der er venteliste?",
-    "Hvem skal jeg kontakte, hvis en fremmed bil holder på min reserverede parkeringsplads?",
-    "Hvad gør jeg, hvis jeg har mistet min elektroniske nøglebrik til opgangen?",
-    "Hvordan anmelder jeg en vandskade i min lejlighed, der skyldes en utæt faldstamme?",
-    "Hvem har ansvaret for at vedligeholde blandingsbatteriet i mit køkken?",
-    "Er det tilladt at leje min lejlighed ud via Airbnb, og hvor mange gange må jeg gøre det?",
-    "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet i forbindelse med vvs-arbejde?",
-    "Hvor meget affald må jeg stille i storskraldsrummet?",
-    "Hvordan får jeg navneskilt på min postkasse, når jeg udlejer min lejlighed?",
-    "Kan jeg leje et ekstra kælderrum, hvis jeg mangler plads?",
-    "Hvad gør jeg, hvis rengøringen i opgangen ikke er tilfredsstillende?",
-    "Er der nogen restriktioner på at spille høj musik sent om aftenen?",
-    "Må jeg fodre fugle i haven?",
-    "Hvad er fristen for at sende et forslag til en ordinær generalforsamling?",
-    "Hvem leverer vand og varme til vores ejendom?",
-    "Hvad sker der, hvis jeg lader mit affald stå uden for containeren?"
+    "Hvem skal jeg kontakte, hvis der er en utæt vandledning inde i min lejlighed?",
+    "Må jeg lade min dørtelefon få et navneskilt, når jeg udlejer min lejlighed?",
+    "Hvad er reglerne for Airbnb og korttidsudlejning i foreningen?",
+    "Må man stille barnevogne i opgangen?",
+    "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet på grund af VVS-arbejde?",
+    "Hvordan kommer jeg på venteliste til en parkeringsplads?",
+    "Hvem skal jeg kontakte, hvis der er fejl ved rengøringen i opgangen?",
+    "Hvordan giver jeg fuldmagt til en anden person til generalforsamlingen?",
+    "Hvem skal jeg kontakte vedrørende vaskeriet på Skyttegårdvej 9?",
+    "Hvem betaler, hvis der opstår en skade på min væg grundet boring?",
+    "Er der regler for baslyd og støj fra stereoanlæg?",
+    "Hvor kan jeg læse referater fra tidligere generalforsamlinger?",
+    "Skal jeg give adgang til min lejlighed, hvis foreningen skal udføre reparationer?"
   ],
   "rejected_questions": [
     {
-      "question": "Hvilke regler gælder der for at have hund i lejligheden?",
+      "question": "Er det tilladt at have en hund i lejligheden, hvis jeg har købt den i 2027?",
       "reason": "wrong_or_missing_source",
       "expected": "Vedtægter - § 32. Husorden",
       "actual": "Husorden - punkt 6"
     },
     {
-      "question": "Må jeg bruge mit kælderrum til at drive en lille webshop?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 33. Anvendelse og salg",
-      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
-    },
-    {
-      "question": "Hvor tit skal jeg lufte ud for at undgå fugt i lejligheden?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 8",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
-    },
-    {
-      "question": "Må jeg ryge på vaskeriet i kælderen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 13",
-      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
-    },
-    {
-      "question": "Kan jeg stille et forslag til den næste generalforsamling, selvom jeg ikke sidder i bestyrelsen?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 10. Forslag",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvordan får jeg en papirudskrift af meddelelser fra bestyrelsen, hvis jeg ikke er digital?",
+      "question": "Kan jeg få udleveret en papirudskrift af meddelelser fra bestyrelsen?",
       "reason": "wrong_or_missing_source",
       "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     },
     {
-      "question": "Hvad er proceduren, hvis min lejer overtræder husordenen gentagne gange?",
+      "question": "Er det tilladt at ryge i vaskekælderen eller andre fællesarealer?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 24. Overførelse af udlejerbeføjelser",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
-    },
-    {
-      "question": "Hvem har ansvaret for at reparere en ødelagt låsekasse til et kælderrum ved indbrud?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - udvendig og fælles vedligeholdelse (foreningen)",
+      "expected": "Husorden - punkt 13",
       "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
     },
     {
-      "question": "Hvorfor må man ikke skylle vat og bleer ud i toilettet?",
+      "question": "Hvem ejer og vedligeholder kælderrummene?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Forside - Om Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
+      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
+    },
+    {
+      "question": "Hvor ofte skal man lufte ud i lejligheden for at undgå fugt?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 8",
+      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
+    },
+    {
+      "question": "Kan jeg stille et forslag til den næste ordinære generalforsamling?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 10. Forslag",
+      "actual": "Generalforsamling - referater, regnskab, budget og prisblad"
+    },
+    {
+      "question": "Hvad gør jeg, hvis mit toilet løber konstant?",
       "reason": "wrong_or_missing_source",
       "expected": "Husorden - punkt 11",
       "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
     },
     {
-      "question": "Er det foreningen, der betaler for udskiftning af stikkontakter inde i min lejlighed?",
+      "question": "Hvor skal jeg aflevere småt elektronik eller maling?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)",
+      "expected": "Affald og storskrald - skralderum, storskraldsrum og miljøskab",
+      "actual": "Husorden - punkt 8"
+    },
+    {
+      "question": "Kan min lejer kontakte administrator eller bestyrelsen direkte?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Udlejning - betingelser, fremleje af værelser og ejers ansvar",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     },
     {
-      "question": "Kan jeg kræve at få udbetalt min andel af foreningens formue, når jeg sælger?",
+      "question": "Skal jeg male vinduerne indvendigt, når foreningen maler dem udvendigt?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 25. Kapitalforhold",
-      "actual": "Vedtægter - § 1. Indledning, formål, medlemskab og hæftelse"
+      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
+      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
     },
     {
-      "question": "Skal jeg selv betale en selvrisiko ved en forsikringsskade?",
+      "question": "Er der nogen begrænsning på, hvor mange der må bo i en toværelses lejlighed?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 33. Anvendelse og salg",
+      "actual": "Vedtægter - § 29. Adgang og reetablering"
+    },
+    {
+      "question": "Skal jeg informere bestyrelsen, hvis jeg fremlejer et værelse?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 10",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    },
+    {
+      "question": "Kan foreningen opsige min lejer, hvis vedkommende støjer meget?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 24. Overførelse af udlejerbeføjelser",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+    },
+    {
+      "question": "Hvor meget er selvrisikoen, hvis jeg selv er skyld i en skade?",
       "reason": "wrong_or_missing_source",
       "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
       "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
     },
     {
-      "question": "Må min kæreste og jeg begge sidde i bestyrelsen?",
+      "question": "Må jeg stille møbler i storskraldsrummet?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedtægter - § 14. Bestyrelsen",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+      "expected": "Husorden - punkt 1",
+      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
     },
     {
-      "question": "Er det tilladt at vaske trapperne selv, hvis jeg synes, de trænger?",
+      "question": "Er det tilladt at cykle på gangstierne i gården?",
       "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 5",
-      "actual": "Vedtægter - § 27. Ejernes vedligeholdelsespligt"
+      "expected": "Husorden - punkt 4",
+      "actual": "Husorden - punkt 2"
     },
     {
-      "question": "Skal jeg informere bestyrelsen, når jeg udlejer min lejlighed?",
+      "question": "Hvem vedligeholder låsekassen i døren til mit kælderrum?",
       "reason": "wrong_or_missing_source",
-      "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
-      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
+      "expected": "Vedligeholdelse - udvendig og fælles vedligeholdelse (foreningen)",
+      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
     }
   ]
 }

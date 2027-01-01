@@ -2557,6 +2557,123 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-31T14:24:33.297Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er en utæt vandledning inde i min lejlighed?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 51,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Må jeg lade min dørtelefon få et navneskilt, når jeg udlejer min lejlighed?",
+      "document_id": "22ef32007206df0f",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvad er reglerne for Airbnb og korttidsudlejning i foreningen?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Må man stille barnevogne i opgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Skal jeg varsle naboerne, hvis jeg skal have lukket for vandet på grund af VVS-arbejde?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvordan kommer jeg på venteliste til en parkeringsplads?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er fejl ved rengøringen i opgangen?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvordan giver jeg fuldmagt til en anden person til generalforsamlingen?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte vedrørende vaskeriet på Skyttegårdvej 9?",
+      "document_id": "11140113926d8b4e",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 59,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvem betaler, hvis der opstår en skade på min væg grundet boring?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Er der regler for baslyd og støj fra stereoanlæg?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvor kan jeg læse referater fra tidligere generalforsamlinger?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Skal jeg give adgang til min lejlighed, hvis foreningen skal udføre reparationer?",
+      "document_id": "cd2bc3e48daacb1b",
+      "source_file": "Vedtægter.docx",
+      "source_url": "/Vedtægter.docx",
+      "answer_word_count": 48,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-01T14:54:11.214Z"
     }
   ]
 }
