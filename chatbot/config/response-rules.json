@@ -2674,6 +2674,132 @@
       "answer_word_count": 48,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2027-01-01T14:54:11.214Z"
+    },
+    {
+      "question": "Hvor meget affald må jeg stille i storskraldsrummet, og er der ting, jeg skal køre på genbrugspladsen?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Er det foreningen eller mig selv, der skal betale for reparation af en utæt vandhane i mit køkken?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Skal jeg varsle mine naboer, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde i min lejlighed?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis min nøglebrik til opgangen er gået i stykker?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Skal jeg give bestyrelsen besked, hver gang jeg udlejer min lejlighed via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvor lang tid før generalforsamlingen skal jeg sende mit forslag til bestyrelsen?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er støj fra naboen i de sene aftentimer?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvordan fungerer ventelisten til parkeringspladserne i foreningen?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Skal mine naboer godkende, at jeg fremlejer et værelse i min lejlighed?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvem har ansvaret for at vedligeholde indvendige døre og låse?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvor finder jeg referater fra de seneste generalforsamlinger?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvorfor er det vigtigt, at kælderdørene altid holdes aflåste?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 42,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis rengøringen i opgangen ikke er udført ordentligt?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
+    },
+    {
+      "question": "Hvor mange fuldmagtsstemmer må jeg tage med til en generalforsamling?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2027-01-02T13:34:15.902Z"
     }
   ]
 }
